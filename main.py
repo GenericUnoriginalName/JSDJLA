@@ -1,8 +1,15 @@
 # Importera system och OS
+import os
+from sys import platform
 from sys import path
 
 # Skriptet lägger till hela foldern som ett sökobjekt när den försöker hitta moduler
-path.append("./logic")
+local_dir = os.path.dirname(__file__) # Ger filvägen till mappen som main.py befinner sig i...
+
+match platform: # ...och använder denna sökväg till att skapa en absolut sökväg för att hitta foldern logic beroende på OS
+	
+	case "win32": path.append(local_dir + "\logic") # < Specifikt för windows-datorer
+	case _: path.append(local_dir + "/logic")
 
 # Importera egna moduler
 import flowlogic
@@ -16,12 +23,9 @@ from flowlogic import player
 if __name__ == "__main__":
 	uname = str(input(""" 
 		Vad ska spelaren heta? 
-		> """)) #
+		> """)) 
 	player.set_uname(uname)
 	# Ska ändras när ytterligare moduler har arbetats på mer (UI)
 	print(player.get_uname(), player.get_points())
-	test_input = str(input("""
-			Vad vill du göra?
-			>
-			("gå" och "test" är valida inputs)"""))
-	flowlogic.uinput_handler(test_input, None, 0)
+	
+	flowlogic.event_picker(0)

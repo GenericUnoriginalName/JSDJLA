@@ -4,17 +4,21 @@
 #	
 # 	0:{ Första eventet (det första man ser efter "start"), leder in i dictionary 2
 #
-#		"text": < Text
+#		"text": < Text (str)
 # 		"""
 # 		Detta är en testtext,
 # 		pay it no mind. 
 # 		""",	
 # 				
-#		"seen":0, < Hur många gånger eventet har setts (möjligen onödigt)
+#		"seen":0, < Hur många gånger eventet har setts (möjligen onödigt) (int)
 #
-#		"req_seen":1, < Hur många gånger eventet ska ses för att ett annat event ska visas istället (Behöver inte vara med)
+#		"req_seen":1, < Hur många gånger eventet ska ses för att ett annat event ska visas istället (Behöver inte vara med) (int)
 #
-#		"alt_event":999 < Vilket event som ska köras istället (Behöver inte vara med)
+#		"alt_event":999 < Vilket event som ska köras istället (Behöver inte vara med) (int)
+#
+#		"choice": True < Om eventet ska följas av spelaren behöver göra input/ göra ett val (True)
+#
+#		"keywords": ["gå", "norr"] < Om "choice" är True, vilka nyckelord ska då skriptet reagera på? (list + 2 nyckelord)
 #
 # 	},
 # }
@@ -27,8 +31,20 @@ events = {
 		Detta är en testtext,
 		pay it no mind. """,
 
-		"seen":0
+		"seen":0,
+		
+		"choice": True,
 
+		"keywords": ["gå", "test"]
+	},
+
+	1:{
+		"text":"""
+		Detta är en till testtext,
+		lmao""",
+
+		"seen":0
+	
 	}
 
 }

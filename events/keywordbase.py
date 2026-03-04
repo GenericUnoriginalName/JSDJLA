@@ -6,7 +6,12 @@
 #
 #               "kök": { Nästa nyckelord, leder in i dictionary 3
 #
-#                       "next_event":2 Beskriver vilket nästa event är
+#			"events": { < Detta dictionary kontrollerar vilket event valet ska skicka, beroende på föregående event
+#
+#				0:1 < Exempelvis innebär detta att: 
+#				Om spelaren, i event 0, valde "gå test", så ska valet efterföljas av event 1 				
+#
+#				}
 #
 #                       }
 #               }
@@ -19,7 +24,11 @@ keywords = {
 	
 		"test":{
 
-			"next_event":0
+			"events": {
+
+				0:1
+
+			}
 
 		}
 	
