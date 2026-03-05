@@ -66,40 +66,28 @@ def event_picker(eid):
 			case "choice": # ff
 				req_uinput(eventbase.events[eid]["keywords"], eid) # ff
 
-def uinput_handler(uinput, new_dict, dict_level, kwords, sent): # SKA SKRIVAS OM
-	
-	if isinstance(uinput, str): # Gör om userinput till en lista där varje ord är sitt eget element
-		uinput = uinput.lower().split()
+def uinput_handler(uinput, k_dict, dict_level, keys, sent): # SKA SKRIVAS OM
 
-	if new_dict == None: # Användbar endast i rekursivt syfte
-		new_dict = keywordbase.keywords
-
-	for first, second in new_dict.items(): 
-		print(first in kwords, first in uinput)	# VARFÖR ÄR DU INTE I LISTAN HUH?!?			
-		match dict_level:
-			case 0:		
-				if (first in kwords and uinput): 
-					uinput_handler(uinput, second, 1, kwords, sent)
-
-				elif (first not in uinput and kwords) and first == list(new_dict)[-1]:
-					print("Inte en giltig input")
-
-			case 1:
-				if (first in kwords and uinput):
-					uinput_handler(uinput, second, 2, kwords, sent)
-
-				elif (first not in kwords and uinput) and first == list(new_dict)[-1]:
-					print("Du kan inte göra detta")	
+	if dict_level < 2:
+		
+		for first, second in k_dict.items():
 			
-			case 2:
-				if first == sent:
-					event_picker(second)
-				else: print("Inget valitt event")
+			if first in (keys and uinput):
+				uinput_handler(uinput, second, dict_level+1, keys, sent) # Kallar eventet igen
 
-def req_uinput(keys, sent): # Kräver input från användaren och aktiveras när den kallas från event_picker, ff
+			elif first == list(k_dict)[-1]:
+				print("Du kan inte göra detta") # Primitivt felmeddelande, ska nog ändras framöver
+	
+	else:
+
+		for se, ne in k_dict["events"].items(): # se = Seen event, ne = Next event
+			
+			if se == sent: event_picker(ne)
+
+def req_uinput(keywords, sent): # Kräver input från användaren och aktiveras när den kallas från event_picker, ff
 
 	# Denna funktionen kommer behöva arbetas på under längre tid då den inte bara ändrar saker av sig självt, men också kommer påverka andra funktioner
 	
-	uinput = str(input("> "))
-	print(uinput, keys, sent) # Borde ge X ["gå", "test"] 0
-	uinput_handler(uinput, None, 0, keys, sent)
+	uinput = str(input("> ")).lower().split()
+
+	uinput_handler(uinput, keywordbase.keywords, 0, keywords, sent)
