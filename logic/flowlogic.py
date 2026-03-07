@@ -54,7 +54,10 @@ def event_picker(eid):
 		match event: # < Som if-elif-else, men lite mindre
 			case "text":
 				# Funktion för print (eller dess like)
+				if "NAMN" in value: 
+					value = value.replace("NAMN", player.get_uname()) # Ersätter alla instanser av "NAME" med spelarens namn
 				print(value)
+					
 			
 			case "seen":
 				value += 1
