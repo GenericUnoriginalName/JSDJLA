@@ -15,7 +15,7 @@ class gameview(arcade.View):
 
     def on_key_press(self, symbol, modifiers):
         if symbol == arcade.key.SPACE:
-             self.update_text("Din mamma!")
+             self.update_text("Din mamma och pappa på pizza!")
     
     def on_key_release(self, symbol, modifiers):
         if symbol == arcade.key.SPACE:
