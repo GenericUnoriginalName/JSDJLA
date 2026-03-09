@@ -4,11 +4,7 @@
 #	
 # 	0:{ Första eventet (det första man ser efter "start"), leder in i dictionary 2
 #
-#		"text": < Text (str)
-# 		"""
-# 		Detta är en testtext,
-# 		pay it no mind. 
-# 		""",	
+#		"text":"Detta är en testtext, pay it no mind", < Text (str), NAMN används där spelarens namn ska användas
 # 				
 #		"seen":0, < Hur många gånger eventet har setts (möjligen onödigt) (int)
 #
@@ -27,9 +23,7 @@ events = {
 
 	0:{
 
-		"text":"""
-		Detta är en testtext,
-		pay it no mind. """,
+		"text":"NAMN ville ha en testtext, här är den",
 
 		"seen":0,
 		
@@ -39,9 +33,7 @@ events = {
 	},
 
 	1:{
-		"text":"""
-		Detta är en till testtext,
-		lmao""",
+		"text":"Detta är en till testtext som NAMN ville ha, lmao",
 
 		"seen":0
 	
