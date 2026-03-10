@@ -1,13 +1,14 @@
 import arcade
 
 GameWindow = arcade.Window(title="buuullshiii")
+GameWindow.center_window()
 flair = ">_"
 
 class gameview(arcade.View):
     def __init__(self):
         super().__init__()
         self.main_text = arcade.Text("Test text",
-                                        x=15, y=980, color=arcade.color.CARIBBEAN_GREEN, font_size=16,
+                                        x=15, y=690, color=arcade.color.CARIBBEAN_GREEN, font_size=13,
                                         width=975, align="left", multiline=True)
 
         self.batch = arcade.shape_list.ShapeElementList()
@@ -24,7 +25,7 @@ class gameview(arcade.View):
         self.batch.append(bottom_square)
 
         self.text = arcade.Text(flair + "", x=15, y=25, width=975, height=100,
-                                 color=arcade.color.CARIBBEAN_GREEN, font_size=16, multiline=True)
+                                 color=arcade.color.CARIBBEAN_GREEN, font_size=13, multiline=True)
         
         self.music = arcade.Sound(":resources:music/funkyrobot.mp3")
         self.music.play(loop=True, volume=0.1)
