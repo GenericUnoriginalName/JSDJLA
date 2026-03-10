@@ -1,6 +1,7 @@
 import arcade
 
 GameWindow = arcade.Window(title="buuullshiii", width=1980, height=1080)
+flair = ">_"
 
 class gameview(arcade.View):
     def __init__(self):
@@ -22,10 +23,10 @@ class gameview(arcade.View):
         self.batch.append(side_square)
         self.batch.append(bottom_square)
 
-        self.text = arcade.Text(">", x=85, y=305, width=975, height=100,
+        self.text = arcade.Text(flair + "", x=85, y=305, width=975, height=100,
                                  color=arcade.color.CARIBBEAN_GREEN, font_size=16, multiline=True)
         
-        self.music = arcade.Sound(":resources:music/funkyrobot.mp3")
+        self.music = arcade.Sound(":resources:music/1918.mp3")
         self.music.play(loop=True, volume=0.3)
 
 
@@ -36,13 +37,23 @@ class gameview(arcade.View):
         self.text.draw()
     
     def on_text(self, text):
-        self.text.text += text
+        if self.text.text == flair:
+            self.text.text = ">" + text
+            if self.text.text == ">" + "\n":
+                self.text.text = flair
+        else:
+            self.text.text += text
     
     def on_key_press(self, key, modifiers):
         if key == arcade.key.ENTER:
-            self.text.text = ">"
+            self.text.text = flair
         if key == arcade.key.BACKSPACE:
-            self.text.text = self.text.text[:-1]
+            if self.text.text == flair:
+                pass
+            else:
+                self.text.text = self.text.text[:-1]
+                if self.text.text == ">":
+                    self.text.text = flair
     
     def update_text(self, new_text):
         self.main_text.text = new_text
