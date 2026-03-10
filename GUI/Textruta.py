@@ -12,7 +12,7 @@ class MyGameWindow(arcade.Window):
             "",
             self.width // 2,
             self.height // 2,
-            arcade.color.BLACK,
+            arcade.color.CARIBBEAN_GREEN,
             100,
             anchor_x="center",
             anchor_y="center",
