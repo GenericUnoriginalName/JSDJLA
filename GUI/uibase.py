@@ -11,7 +11,7 @@ class gameview(arcade.View):
                                         x=15, y=690, color=arcade.color.CARIBBEAN_GREEN, font_size=13,
                                         width=990, align="left", multiline=True)
         
-        self.side_text = arcade.Text("Side text",
+        self.side_text = arcade.Text("Inventory:",
                                         x=1025, y=690, color=arcade.color.CARIBBEAN_GREEN, font_size=13,
                                         width=250, align="left", multiline=True)
 
@@ -69,4 +69,3 @@ class gameview(arcade.View):
 game = gameview()
 GameWindow.show_view(game)
 arcade.run()
-
