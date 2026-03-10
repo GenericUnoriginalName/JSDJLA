@@ -7,9 +7,13 @@ flair = ">_"
 class gameview(arcade.View):
     def __init__(self):
         super().__init__()
-        self.main_text = arcade.Text("Test text",
+        self.main_text = arcade.Text("Test text men mycket längre än så så att det blir en ny rad. Alltså mycket längre än så så att det blir en ny rad. Alltså mycket längre än så så att det blir",
                                         x=15, y=690, color=arcade.color.CARIBBEAN_GREEN, font_size=13,
-                                        width=975, align="left", multiline=True)
+                                        width=990, align="left", multiline=True)
+        
+        self.side_text = arcade.Text("Side text",
+                                        x=1025, y=690, color=arcade.color.CARIBBEAN_GREEN, font_size=13,
+                                        width=250, align="left", multiline=True)
 
         self.batch = arcade.shape_list.ShapeElementList()
         
@@ -33,17 +37,19 @@ class gameview(arcade.View):
     def on_draw(self) -> None:
         self.clear((6, 18, 6))
         self.main_text.draw()
+        self.side_text.draw()
         self.batch.draw()
         self.text.draw()
     
     def on_text(self, text):
         if self.text.text == flair:
-            self.text.text = ">" + text
+            self.text.text = "> " + text
         else:
             self.text.text += text
     
     def on_key_press(self, key, modifiers):
         if key == arcade.key.ENTER:
+            self.add_side_text(self.text.text [2:])
             self.text.text = flair
         if key == arcade.key.BACKSPACE:
             if self.text.text == flair:
@@ -53,8 +59,11 @@ class gameview(arcade.View):
                 if self.text.text == ">":
                     self.text.text = flair
     
-    def update_text(self, new_text):
+    def update_main_text(self, new_text):
         self.main_text.text = new_text
+    
+    def add_side_text(self, new_text):
+        self.side_text.text += "\n" + new_text
 
 
 game = gameview()
