@@ -1,29 +1,29 @@
 import arcade
 
-GameWindow = arcade.Window(title="buuullshiii", width=1980, height=1080)
+GameWindow = arcade.Window(title="buuullshiii")
 flair = ">_"
 
 class gameview(arcade.View):
     def __init__(self):
         super().__init__()
-        self.main_text = arcade.Text("",
-                                        x=85, y=980, color=arcade.color.CARIBBEAN_GREEN, font_size=16,
+        self.main_text = arcade.Text("Test text",
+                                        x=15, y=980, color=arcade.color.CARIBBEAN_GREEN, font_size=16,
                                         width=975, align="left", multiline=True)
 
         self.batch = arcade.shape_list.ShapeElementList()
         
-        big_square = arcade.shape_list.create_rectangle_outline(center_x=570, center_y=680, width=1000, height=660,
+        big_square = arcade.shape_list.create_rectangle_outline(center_x=510, center_y=385, width=1000, height=650,
                                                                  color=arcade.color.CARIBBEAN_GREEN)
-        side_square = arcade.shape_list.create_rectangle_outline(center_x=1260, center_y=650, width=300, height=720,
+        side_square = arcade.shape_list.create_rectangle_outline(center_x=1145, center_y=360, width=250, height=700,
                                                                  color=arcade.color.CARIBBEAN_GREEN)
-        bottom_square = arcade.shape_list.create_rectangle_outline(center_x=570, center_y=310, width=1000, height=40,
+        bottom_square = arcade.shape_list.create_rectangle_outline(center_x=510, center_y=30, width=1000, height=40,
                                                                  color=arcade.color.CARIBBEAN_GREEN)
 
         self.batch.append(big_square)
         self.batch.append(side_square)
         self.batch.append(bottom_square)
 
-        self.text = arcade.Text(flair + "", x=85, y=305, width=975, height=100,
+        self.text = arcade.Text(flair + "", x=15, y=25, width=975, height=100,
                                  color=arcade.color.CARIBBEAN_GREEN, font_size=16, multiline=True)
         
         self.music = arcade.Sound(":resources:music/funkyrobot.mp3")
