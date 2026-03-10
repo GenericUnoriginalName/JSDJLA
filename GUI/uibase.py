@@ -22,7 +22,11 @@ class gameview(arcade.View):
         self.batch.append(side_square)
         self.batch.append(bottom_square)
 
-        self.text = arcade.Text(">", x=85, y=305, width=975, height=100, color=arcade.color.CARIBBEAN_GREEN, font_size=16, multiline=True)
+        self.text = arcade.Text(">", x=85, y=305, width=975, height=100,
+                                 color=arcade.color.CARIBBEAN_GREEN, font_size=16, multiline=True)
+        
+        self.music = arcade.Sound(":resources:music/funkyrobot.mp3")
+        self.music.play(loop=True, volume=0.3)
 
 
     def on_draw(self) -> None:
