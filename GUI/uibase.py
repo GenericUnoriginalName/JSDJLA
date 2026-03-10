@@ -6,7 +6,7 @@ flair = ">_"
 class gameview(arcade.View):
     def __init__(self):
         super().__init__()
-        self.main_text = arcade.Text("Det här är helt vanlig text. Det finns inga hemligheter och inga mysterier. Särkligt inte om du trycker på mellanslag. Inget kommer att hända om du trycker mellanslag. Det skulle vara helt onödigt att hålla ner mellanslag och det borde du inte göra.",
+        self.main_text = arcade.Text("",
                                         x=85, y=980, color=arcade.color.CARIBBEAN_GREEN, font_size=16,
                                         width=975, align="left", multiline=True)
 
@@ -26,9 +26,8 @@ class gameview(arcade.View):
         self.text = arcade.Text(flair + "", x=85, y=305, width=975, height=100,
                                  color=arcade.color.CARIBBEAN_GREEN, font_size=16, multiline=True)
         
-        self.music = arcade.Sound(":resources:music/1918.mp3")
-        self.music.play(loop=True, volume=0.3)
-
+        self.music = arcade.Sound(":resources:music/funkyrobot.mp3")
+        self.music.play(loop=True, volume=0.1)
 
     def on_draw(self) -> None:
         self.clear((6, 18, 6))
@@ -39,8 +38,6 @@ class gameview(arcade.View):
     def on_text(self, text):
         if self.text.text == flair:
             self.text.text = ">" + text
-            if self.text.text == ">" + "\n":
-                self.text.text = flair
         else:
             self.text.text += text
     
