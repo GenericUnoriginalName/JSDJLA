@@ -10,24 +10,20 @@ match platform: # ...och använder denna sökväg till att skapa en absolut sök
 	
 	case "win32": 
 		path.append(local_dir + "\logic") # < Specifikt för windows-datorer
-		#path.append(local_dir + "\GUI")
+		path.append(local_dir + "\GUI")
 	case _: 
 		path.append(local_dir + "/logic")
-		#path.append(local_dir + "/GUI")
+		path.append(local_dir + "/GUI")
 
 # Importera egna moduler
 import flowlogic
 
 # Importera specifika värden
 from flowlogic import player
+from uibase import start
 
 # Lite kod bör vara här:
 
 # Körs när skriptet körs
 if __name__ == "__main__":
-	uname = str(input(""" 
-		Vad ska spelaren heta? 
-		> """)) 
-	player.set_uname(uname)
-	# Ska ändras när ytterligare moduler har arbetats på mer (UI)
-	flowlogic.event_picker(0)
+	start()

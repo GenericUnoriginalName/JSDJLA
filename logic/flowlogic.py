@@ -19,9 +19,10 @@ match platform:
 # Egna moduler:
 import eventbase
 import keywordbase
-
 # Importera andra moduler
 import time
+
+cur_ev = 0
 
 # Spelarklass
 class Player():
@@ -49,6 +50,8 @@ class Player():
 player = Player() # < Skapar spelarklassen
 
 def event_picker(eid):
+	import uibase
+
 	local_seen = eventbase.events[eid]["seen"]
 	for event, value in eventbase.events[eid].items():
 		match event: # < Som if-elif-else, men lite mindre
@@ -56,7 +59,8 @@ def event_picker(eid):
 				# Funktion för print (eller dess like)
 				if "NAMN" in value: 
 					value = value.replace("NAMN", player.get_uname()) # Ersätter alla instanser av "NAME" med spelarens namn
-				print(value)
+				cur_ev = eid
+				uibase.game.update_main_text(value)
 					
 			
 			case "seen":
@@ -65,9 +69,6 @@ def event_picker(eid):
 			case "req_seen":
 				if local_seen >= value:
 					event_picker(eventbase.events[eid]["alt_event"])
-
-			case "choice": # ff
-				req_uinput(eventbase.events[eid]["keywords"], eid) # ff
 
 def uinput_handler(uinput, k_dict, dict_level, keys, sent): # SKA SKRIVAS OM
 
@@ -87,10 +88,14 @@ def uinput_handler(uinput, k_dict, dict_level, keys, sent): # SKA SKRIVAS OM
 			
 			if se == sent: event_picker(ne)
 
-def req_uinput(keywords, sent): # Kräver input från användaren och aktiveras när den kallas från event_picker, ff
+def req_uinput(text): # Kräver input från användaren och aktiveras när den kallas från event_picker, ff
 
 	# Denna funktionen kommer behöva arbetas på under längre tid då den inte bara ändrar saker av sig självt, men också kommer påverka andra funktioner
-	
-	uinput = str(input("> ")).lower().split()
 
-	uinput_handler(uinput, keywordbase.keywords, 0, keywords, sent)
+	if cur_ev == 0: # Namn > Början
+		player.set_uname(text)
+		event_picker(1)
+	else:
+		uinput = text.split()
+		keywords = eventbase.events[sent]["keywords"]
+		uinput_handler(uinput, keywordbase.keywords, 0, keywords, cur_ev)

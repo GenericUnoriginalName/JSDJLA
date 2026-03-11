@@ -1,4 +1,14 @@
+import os
+from pathlib import Path
+from sys import platform
+from sys import path
 import arcade
+
+base_dir = str(Path(os.path.dirname(__file__)).parent)
+
+match platform:
+	case "win32": path.append(base_dir + "\logic")
+	case _: path.append(base_dir + "/logic")
 
 GameWindow = arcade.Window(title="buuullshiii")
 GameWindow.center_window()
@@ -7,8 +17,8 @@ flair = ">_"
 class gameview(arcade.View):
     def __init__(self):
         super().__init__()
-        self.main_text = arcade.Text("Test text men mycket längre än så så att det blir en ny rad. Alltså mycket längre än så så att det blir en ny rad. Alltså mycket längre än så så att det blir",
-                                        x=15, y=690, color=arcade.color.CARIBBEAN_GREEN, font_size=13,
+        self.main_text = arcade.Text("namn pls", 
+                                        x=15, y=650, color=arcade.color.CARIBBEAN_GREEN, font_size=13,
                                         width=990, align="left", multiline=True)
         
         self.side_text = arcade.Text("Inventory:",
@@ -36,8 +46,8 @@ class gameview(arcade.View):
         self.text = arcade.Text(flair + "", x=15, y=25, width=975, height=100,
                                  color=arcade.color.CARIBBEAN_GREEN, font_size=13, multiline=True)
         
-        self.music = arcade.Sound(":resources:music/funkyrobot.mp3")
-        self.music.play(loop=True, volume=0.1)
+        #self.music = arcade.Sound(":resources:music/funkyrobot.mp3")
+        #self.music.play(loop=True, volume=0.1)
 
     def on_draw(self) -> None:
         self.clear((6, 18, 6))
@@ -56,7 +66,9 @@ class gameview(arcade.View):
     
     def on_key_press(self, key, modifiers):
         if key == arcade.key.ENTER:
+            from flowlogic import req_uinput
             self.add_side_text(self.text.text [2:])
+            req_uinput(self.text.text)
             self.text.text = flair
             self.clock_counter += 1
             if self.clock_counter == 1:
@@ -93,8 +105,8 @@ class gameview(arcade.View):
     
     def add_side_text(self, new_text):
         self.side_text.text += "\n" + new_text
-
-
 game = gameview()
-GameWindow.show_view(game)
-arcade.run()
+
+def start():
+        GameWindow.show_view(game)
+        arcade.run()
