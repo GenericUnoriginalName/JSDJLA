@@ -14,11 +14,11 @@ class gameview(arcade.View):
         self.side_text = arcade.Text("Inventory:",
                                         x=1025, y=550, color=arcade.color.CARIBBEAN_GREEN, font_size=13,
                                         width=250, align="left", multiline=True)
-        
-        self.clock_counter = 0
 
         self.clock = arcade.Text("08:00", x=1055, y=615, color=arcade.color.CARIBBEAN_GREEN,
                                  font_size=60, align="center")
+        
+        self.clock_counter = 0
 
         self.batch = arcade.shape_list.ShapeElementList()
         
@@ -60,27 +60,7 @@ class gameview(arcade.View):
         if key == arcade.key.ENTER:
             self.add_side_text(self.text.text [2:])
             self.text.text = flair
-            self.clock_counter += 1
-            if self.clock_counter == 1:
-                self.clock.text = "09:00"
-            if self.clock_counter == 2:
-                self.clock.text = "10:00"
-            if self.clock_counter > 2 and self.clock_counter < 12:
-                clocklist = list(self.clock.text)
-                clocklist[1] = str(int(clocklist[1]) + 1)
-                self.clock.text = "".join(clocklist)
-            if self.clock_counter == 12:
-                self.clock.text = "20:00"
-            if self.clock_counter > 12 and self.clock_counter < 16:
-                clocklist = list(self.clock.text)
-                clocklist[1] = str(int(clocklist[1]) + 1)
-                self.clock.text = "".join(clocklist)
-            if self.clock_counter == 16:
-                self.clock.text = "00:00"
-            if self.clock_counter > 16 and self.clock_counter < 25:
-                clocklist = list(self.clock.text)
-                clocklist[1] = str(int(clocklist[1]) + 1)
-                self.clock.text = "".join(clocklist)
+            self.update_clock()
 
         if key == arcade.key.BACKSPACE:
             if self.text.text == flair:
@@ -95,6 +75,30 @@ class gameview(arcade.View):
     
     def add_side_text(self, new_text):
         self.side_text.text += "\n" + new_text
+
+    def update_clock(self): 
+        self.clock_counter += 1
+        if self.clock_counter == 1:
+            self.clock.text = "09:00"
+        if self.clock_counter == 2:
+            self.clock.text = "10:00"
+        if self.clock_counter > 2 and self.clock_counter < 12:
+            clocklist = list(self.clock.text)
+            clocklist[1] = str(int(clocklist[1]) + 1)
+            self.clock.text = "".join(clocklist)
+        if self.clock_counter == 12:
+            self.clock.text = "20:00"
+        if self.clock_counter > 12 and self.clock_counter < 16:
+            clocklist = list(self.clock.text)
+            clocklist[1] = str(int(clocklist[1]) + 1)
+            self.clock.text = "".join(clocklist)
+        if self.clock_counter == 16:
+            self.clock.text = "00:00"
+        if self.clock_counter > 16 and self.clock_counter < 25:
+            clocklist = list(self.clock.text)
+            clocklist[1] = str(int(clocklist[1]) + 1)
+            self.clock.text = "".join(clocklist)
+
 
 
 game = gameview()
