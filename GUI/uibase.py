@@ -12,7 +12,10 @@ match platform:
 
 GameWindow = arcade.Window(title="buuullshiii")
 GameWindow.center_window()
-flair = "> "
+flair = ">_"
+clock_flair = ":00"
+clock_flair2 = "0"
+clock_time = 8
 
 class gameview(arcade.View):
     def __init__(self):
@@ -24,8 +27,6 @@ class gameview(arcade.View):
         self.side_text = arcade.Text("Inventory:",
                                         x=1025, y=550, color=arcade.color.CARIBBEAN_GREEN, font_size=13,
                                         width=250, align="left", multiline=True)
-        
-        self.clock_counter = 0
 
         self.clock = arcade.Text("08:00", x=1055, y=615, color=arcade.color.CARIBBEAN_GREEN,
                                  font_size=60, align="center")
@@ -34,13 +35,16 @@ class gameview(arcade.View):
         
         big_square = arcade.shape_list.create_rectangle_outline(center_x=510, center_y=385, width=1000, height=650,
                                                                  color=arcade.color.CARIBBEAN_GREEN)
-        side_square = arcade.shape_list.create_rectangle_outline(center_x=1145, center_y=360, width=250, height=700,
+        side_square = arcade.shape_list.create_rectangle_outline(center_x=1145, center_y=290, width=250, height=560,
+                                                                 color=arcade.color.CARIBBEAN_GREEN)
+        clock_square = arcade.shape_list.create_rectangle_outline(center_x=1145, center_y=645, width=250, height=130,
                                                                  color=arcade.color.CARIBBEAN_GREEN)
         bottom_square = arcade.shape_list.create_rectangle_outline(center_x=510, center_y=30, width=1000, height=40,
                                                                  color=arcade.color.CARIBBEAN_GREEN)
 
         self.batch.append(big_square)
         self.batch.append(side_square)
+        self.batch.append(clock_square)
         self.batch.append(bottom_square)
 
         self.text = arcade.Text(flair + "", x=15, y=25, width=975, height=100,
@@ -56,7 +60,6 @@ class gameview(arcade.View):
         self.batch.draw()
         self.text.draw()
         self.clock.draw()
-        arcade.draw_line(1020, 570, 1270, 570, arcade.color.CARIBBEAN_GREEN, line_width=1)
     
     def on_text(self, text):
         if self.text.text == flair:
@@ -70,27 +73,7 @@ class gameview(arcade.View):
             self.add_side_text(self.text.text [2:])
             req_uinput(self.text.text[2:])
             self.text.text = flair
-            self.clock_counter += 1
-            if self.clock_counter == 1:
-                self.clock.text = "09:00"
-            if self.clock_counter == 2:
-                self.clock.text = "10:00"
-            if self.clock_counter > 2 and self.clock_counter < 12:
-                clocklist = list(self.clock.text)
-                clocklist[1] = str(int(clocklist[1]) + 1)
-                self.clock.text = "".join(clocklist)
-            if self.clock_counter == 12:
-                self.clock.text = "20:00"
-            if self.clock_counter > 12 and self.clock_counter < 16:
-                clocklist = list(self.clock.text)
-                clocklist[1] = str(int(clocklist[1]) + 1)
-                self.clock.text = "".join(clocklist)
-            if self.clock_counter == 16:
-                self.clock.text = "00:00"
-            if self.clock_counter > 16 and self.clock_counter < 25:
-                clocklist = list(self.clock.text)
-                clocklist[1] = str(int(clocklist[1]) + 1)
-                self.clock.text = "".join(clocklist)
+            self.update_clock(1)
 
         if key == arcade.key.BACKSPACE:
             if self.text.text == flair:
@@ -105,6 +88,19 @@ class gameview(arcade.View):
     
     def add_side_text(self, new_text):
         self.side_text.text += "\n" + new_text
+
+
+    def update_clock(self, hours):
+        global clock_time
+        clock_time += hours
+        if clock_time >= 24:
+            clock_time -= 24
+        if clock_time <= 9:
+            self.clock.text = clock_flair2 + str(clock_time) + clock_flair
+        else:
+            self.clock.text = str(clock_time) + clock_flair
+
+
 game = gameview()
 
 def start():
