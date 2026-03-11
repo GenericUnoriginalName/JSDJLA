@@ -20,8 +20,6 @@ class gameview(arcade.View):
 
         self.clock = arcade.Text("08:00", x=1055, y=615, color=arcade.color.CARIBBEAN_GREEN,
                                  font_size=60, align="center")
-        
-        self.clock_counter = 0
 
         self.batch = arcade.shape_list.ShapeElementList()
         
