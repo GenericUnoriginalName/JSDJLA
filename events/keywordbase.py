@@ -24,11 +24,7 @@ keywords = {
 	
 		"test":{
 
-			"events": {
-
-				0:1
-
-			}
+			"events": { 0:1 } # Forts med { x:y, z:å, ä:ö, ... }  osv.
 
 		}
 	
