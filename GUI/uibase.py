@@ -12,7 +12,7 @@ match platform:
 
 GameWindow = arcade.Window(title="buuullshiii")
 GameWindow.center_window()
-flair = ">_"
+flair = "> "
 clock_flair = ":00"
 clock_flair2 = "0"
 clock_time = 8
@@ -20,8 +20,8 @@ clock_time = 8
 class gameview(arcade.View):
     def __init__(self):
         super().__init__()
-        self.main_text = arcade.Text("namn pls", 
-                                        x=15, y=650, color=arcade.color.CARIBBEAN_GREEN, font_size=13,
+        self.main_text = arcade.Text("namn pls", # < Vänligen ändra detta till en faktisk "start"-skärm 
+                                        x=15, y=690, color=arcade.color.CARIBBEAN_GREEN, font_size=13,
                                         width=990, align="left", multiline=True)
         
         self.side_text = arcade.Text("Inventory:",
@@ -71,9 +71,10 @@ class gameview(arcade.View):
         if key == arcade.key.ENTER:
             from flowlogic import req_uinput
             self.add_side_text(self.text.text [2:])
+            
             req_uinput(self.text.text[2:])
+            
             self.text.text = flair
-            self.update_clock(1)
 
         if key == arcade.key.BACKSPACE:
             if self.text.text == flair:

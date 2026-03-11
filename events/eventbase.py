@@ -20,6 +20,14 @@
 # 	},
 # }
 
+# VIKTIG INFORMATION!
+# Istället för att valen som spelaren kan göra är begravet i texten, använd tre citat-tecken efter varandra. Exempelvis:
+# """Detta är en
+# liten
+# 
+# testtext"""
+# Detta gör så att strängen använder indentionerna och visar upp texten som det står i koden. På så sätt kan vi skilja texten och valen i samma event
+
 events = {
 
 	0:{ # < Eventet direkt efter spelaren angett sitt namn

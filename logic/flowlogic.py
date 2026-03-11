@@ -54,13 +54,17 @@ def event_picker(eid):
 	import uibase
 	global cur_ev
 
-	event = eventbase.events[eid] # Enklare åtkomst	
+	event = eventbase.events[eid] # Enklare åtkomst
+	
 	if ("seen" and "alt_text") in event.items():
 		if (event["seen"] >= 1): use_text = event["alt_text"]
 
 	else: use_text = event["text"]
-
-	# Fixa klockfunktion	
+	
+	if "forw_time" in event.items() and isinstance(cur_ev, int): uibase.game.update_clock(event["forw_time"])
+	
+	elif isinstance(cur_ev, int): uibase.game.update_clock(1)
+		
 	if "NAMN" in use_text: 
 		use_text = use_text.replace("NAMN", player.get_uname()) # Ersätter alla instanser av "NAME" med spelarens namn
 	cur_ev = eid
@@ -83,12 +87,14 @@ def uinput_handler(uinput, k_dict, dict_level, keys, sent): # SKA SKRIVAS OM
 		for se, ne in k_dict["events"].items(): # se = Seen event, ne = Next event
 			if se == sent: event_picker(ne)
 
-def req_uinput(text): # Kräver input från användaren och aktiveras när den kallas från event_picker, ff
-	# Denna funktionen kommer behöva arbetas på under längre tid då den inte bara ändrar saker av sig självt, men också kommer påverka andra funktioner
+def req_uinput(text):
 
-	if cur_ev == "start": # Namn > Början
+	if "avsluta" in text: quit()
+
+	elif cur_ev == "start": # Namn > Början
 		player.set_uname(text)
 		event_picker(0)
+	
 	else:
 		uinput = text.split()
 		keywords = eventbase.events[cur_ev]["keywords"]
