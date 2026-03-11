@@ -1,4 +1,14 @@
+import os
+from pathlib import Path
+from sys import platform
+from sys import path
 import arcade
+
+base_dir = str(Path(os.path.dirname(__file__)).parent)
+
+match platform:
+	case "win32": path.append(base_dir + "\logic")
+	case _: path.append(base_dir + "/logic")
 
 GameWindow = arcade.Window(title="buuullshiii")
 GameWindow.center_window()
@@ -10,8 +20,8 @@ clock_time = 8
 class gameview(arcade.View):
     def __init__(self):
         super().__init__()
-        self.main_text = arcade.Text("Test text men mycket längre än så så att det blir en ny rad. Alltså mycket längre än så så att det blir en ny rad. Alltså mycket längre än så så att det blir",
-                                        x=15, y=690, color=arcade.color.CARIBBEAN_GREEN, font_size=13,
+        self.main_text = arcade.Text("namn pls", 
+                                        x=15, y=650, color=arcade.color.CARIBBEAN_GREEN, font_size=13,
                                         width=990, align="left", multiline=True)
         
         self.side_text = arcade.Text("Inventory:",
@@ -59,7 +69,9 @@ class gameview(arcade.View):
     
     def on_key_press(self, key, modifiers):
         if key == arcade.key.ENTER:
+            from flowlogic import req_uinput
             self.add_side_text(self.text.text [2:])
+            req_uinput(self.text.text[2:])
             self.text.text = flair
             self.update_clock(1)
 
@@ -90,5 +102,7 @@ class gameview(arcade.View):
 
 
 game = gameview()
-GameWindow.show_view(game)
-arcade.run()
+
+def start():
+        GameWindow.show_view(game)
+        arcade.run()
