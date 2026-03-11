@@ -24,20 +24,23 @@ class gameview(arcade.View):
         
         big_square = arcade.shape_list.create_rectangle_outline(center_x=510, center_y=385, width=1000, height=650,
                                                                  color=arcade.color.CARIBBEAN_GREEN)
-        side_square = arcade.shape_list.create_rectangle_outline(center_x=1145, center_y=360, width=250, height=700,
+        side_square = arcade.shape_list.create_rectangle_outline(center_x=1145, center_y=290, width=250, height=560,
+                                                                 color=arcade.color.CARIBBEAN_GREEN)
+        clock_square = arcade.shape_list.create_rectangle_outline(center_x=1145, center_y=645, width=250, height=130,
                                                                  color=arcade.color.CARIBBEAN_GREEN)
         bottom_square = arcade.shape_list.create_rectangle_outline(center_x=510, center_y=30, width=1000, height=40,
                                                                  color=arcade.color.CARIBBEAN_GREEN)
 
         self.batch.append(big_square)
         self.batch.append(side_square)
+        self.batch.append(clock_square)
         self.batch.append(bottom_square)
 
         self.text = arcade.Text(flair + "", x=15, y=25, width=975, height=100,
                                  color=arcade.color.CARIBBEAN_GREEN, font_size=13, multiline=True)
         
-        self.music = arcade.Sound(":resources:music/funkyrobot.mp3")
-        self.music.play(loop=True, volume=0.1)
+        #self.music = arcade.Sound(":resources:music/funkyrobot.mp3")
+        #self.music.play(loop=True, volume=0.1)
 
     def on_draw(self) -> None:
         self.clear((6, 18, 6))
@@ -46,7 +49,6 @@ class gameview(arcade.View):
         self.batch.draw()
         self.text.draw()
         self.clock.draw()
-        arcade.draw_line(1020, 570, 1270, 570, arcade.color.CARIBBEAN_GREEN, line_width=1)
     
     def on_text(self, text):
         if self.text.text == flair:
