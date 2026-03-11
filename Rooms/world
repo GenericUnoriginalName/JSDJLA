@@ -1,0 +1,52 @@
+world = {
+    "Sovrum": Room(
+        "Sovrum",
+        "Ditt lilla sovrum är stökigt men hemtrevligt. 
+        En obäddad säng står i mitten och bredvid den ligger kurslitteratur i kognitionsvetenskap staplad i ett hotfullt torn. På skrivbordet står en dator omgiven av kaffekoppar från tidigare panikpluggsessioner.",
+        items = ["dator", "säng"],
+        exits = {"north": "Hall"}
+    ),
+    "Hall": Room(
+        "Hall",
+        "Hallen är smal och fylld av skor, jackor och en ryggsäck som du antagligen borde ha packat inför tentan. På en liten hylla vid dörren ligger din plånbok, som om den tålmodigt väntar på att få följa med ut i staden. Ytterdörren leder ut till trapphuset och stadens ständiga ljud av spårvagnar och måsar.",
+        items = ["plånbok"],
+        exits = {"north": "Spårvagnshållplats", "south": "Sovrum", "west": "Kök", "east": "Badrum"}
+    ),
+    "Kök": Room(
+        "Kök",
+        "Köket är litet men funktionellt. I diskhon ligger några tallrikar som du lovade dig själv att diska "senare". Kylskåpet brummar trött och innehållet består mest av energidryck, ketchup och något oidentifierbart i en matlåda.",
+        items = ["energidryck", "matlåda"],
+        exits = {"east": "Hall"}
+    ),
+    "Badrum": Room(
+        "Badrum",
+        "Badrummet är litet men rent nog. En spegel hänger över handfatet och reflekterar en student som ser ut att behöva mer sömn och mindre existentiell stress. Duschen droppar långsamt i bakgrunden. ",
+        items = ["tandborste", "toalett"],
+        exits = {"west": "Hall"}
+    ),
+    "Spårvagnshållplats": Room(
+        "Spårvagnshållplats",
+        "Den lilla spårvagnshållplatsen ligger bara ett stenkast från din studentlägenhet. En sliten bänk står under ett genomskinligt tak som skyddar mot Göteborgs eviga småregn. En elektronisk skylt blinkar halvt pålitligt och visar avgångar som ibland känns mer som förslag än löften.",
+        items = [],
+        exits = {"south": "Hall"}
+    ),
+    "Koppartorget": Room(
+        "Koppartorget",
+        "",
+        items = [],
+        exits = {}
+    ),
+    "Campus Ekholmen": Room(
+        "Campus Ekholmen",
+        "",
+        items = [],
+        exits = {}
+    ),
+    "Andra Kortgatan": Room(
+        "Andra Kortgatan",
+        "",
+        items = [],
+        exits = {}
+    ),
+
+}

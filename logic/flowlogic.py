@@ -29,7 +29,8 @@ class Player():
 	def __init__(self):
 		self.__uname__ = "" # Spelarens namn som denne får ange innan början
 		self.__points__ = 0 # Spelarens poäng har bäring för vilket slut spelaren får, >=[X] och spelaren "vinner"
-	
+		self.current_room = None
+		self.inventory = []
 	# Getters
 
 	def get_uname(self):
