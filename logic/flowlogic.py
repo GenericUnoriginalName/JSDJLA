@@ -22,7 +22,7 @@ import keywordbase
 # Importera andra moduler
 import time
 
-cur_ev = 0
+cur_ev = "start"
 
 # Spelarklass
 class Player():
@@ -51,24 +51,19 @@ player = Player() # < Skapar spelarklassen
 
 def event_picker(eid):
 	import uibase
+	global cur_ev
 
-	local_seen = eventbase.events[eid]["seen"]
-	for event, value in eventbase.events[eid].items():
-		match event: # < Som if-elif-else, men lite mindre
-			case "text":
-				# Funktion för print (eller dess like)
-				if "NAMN" in value: 
-					value = value.replace("NAMN", player.get_uname()) # Ersätter alla instanser av "NAME" med spelarens namn
-				cur_ev = eid
-				uibase.game.update_main_text(value)
-					
-			
-			case "seen":
-				value += 1
-			
-			case "req_seen":
-				if local_seen >= value:
-					event_picker(eventbase.events[eid]["alt_event"])
+	event = eventbase.events[eid] # Enklare åtkomst	
+	if ("seen" and "alt_text") in event.items():
+		if (event["seen"] >= 1): use_text = event["alt_text"]
+
+	else: use_text = event["text"]
+
+	# Fixa klockfunktion	
+	if "NAMN" in use_text: 
+		use_text = use_text.replace("NAMN", player.get_uname()) # Ersätter alla instanser av "NAME" med spelarens namn
+	cur_ev = eid
+	uibase.game.update_main_text(use_text)
 
 def uinput_handler(uinput, k_dict, dict_level, keys, sent): # SKA SKRIVAS OM
 
@@ -85,17 +80,15 @@ def uinput_handler(uinput, k_dict, dict_level, keys, sent): # SKA SKRIVAS OM
 	else:
 
 		for se, ne in k_dict["events"].items(): # se = Seen event, ne = Next event
-			
 			if se == sent: event_picker(ne)
 
 def req_uinput(text): # Kräver input från användaren och aktiveras när den kallas från event_picker, ff
-
 	# Denna funktionen kommer behöva arbetas på under längre tid då den inte bara ändrar saker av sig självt, men också kommer påverka andra funktioner
 
-	if cur_ev == 0: # Namn > Början
+	if cur_ev == "start": # Namn > Början
 		player.set_uname(text)
-		event_picker(1)
+		event_picker(0)
 	else:
 		uinput = text.split()
-		keywords = eventbase.events[sent]["keywords"]
+		keywords = eventbase.events[cur_ev]["keywords"]
 		uinput_handler(uinput, keywordbase.keywords, 0, keywords, cur_ev)

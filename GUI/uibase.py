@@ -12,7 +12,7 @@ match platform:
 
 GameWindow = arcade.Window(title="buuullshiii")
 GameWindow.center_window()
-flair = ">_"
+flair = "> "
 
 class gameview(arcade.View):
     def __init__(self):
@@ -68,7 +68,7 @@ class gameview(arcade.View):
         if key == arcade.key.ENTER:
             from flowlogic import req_uinput
             self.add_side_text(self.text.text [2:])
-            req_uinput(self.text.text)
+            req_uinput(self.text.text[2:])
             self.text.text = flair
             self.clock_counter += 1
             if self.clock_counter == 1:

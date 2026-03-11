@@ -4,38 +4,35 @@
 #	
 # 	0:{ Första eventet (det första man ser efter "start"), leder in i dictionary 2
 #
-#		"text":"Detta är en testtext, pay it no mind", < Text (str), NAMN används där spelarens namn ska användas
+#		"text":"Test1", < Text (str), NAMN används där spelarens namn ska användas
 # 				
-#		"seen":0, < Hur många gånger eventet har setts (möjligen onödigt) (int)
+#		"seen":0, < Hur många gånger eventet har setts () (int)
 #
-#		"req_seen":1, < Hur många gånger eventet ska ses för att ett annat event ska visas istället (Behöver inte vara med) (int)
+#		"alt_text":"Test2" < Om eventet setts en gång redan, ska denna text visas istället.
+#		Ex. Spelaren går från rum1 till rum2, om spelaren sedan återvänder till rum1 behöver spelaren bara kortfattat veta dess val och var den är
+#		("Du återvänder till rum1. Du kan:..." istället för "rum1 är stort, halvätna chips finns utspridda på golvet och...")
 #
-#		"alt_event":999 < Vilket event som ska köras istället (Behöver inte vara med) (int)
+#		"keywords": ["gå", "norr"] < Varje event kommer inkludera val, därför ska eventet ge en lista på nyckelord som finns i "keywordbase.py"
+#		OM DETTA ELEMENT INTE INKLUDERAS KOMMER PROGRAMMET KRASHA UTAN NÅGRA ÖVERLEVARE
 #
-#		"choice": True < Om eventet ska följas av spelaren behöver göra input/ göra ett val (True)
-#
-#		"keywords": ["gå", "norr"] < Om "choice" är True, vilka nyckelord ska då skriptet reagera på? (list + 2 nyckelord)
+#		"forw_time": x < Likt "give_point" kan detta element uteslutas om eventet inte tar => 2 timmar
 #
 # 	},
 # }
 
 events = {
 
-	0:{
+	0:{ # < Eventet direkt efter spelaren angett sitt namn
 
-		"text":"NAMN ville ha en testtext, här är den",
-
-		"seen":0,
-		
-		"choice": True,
+		"text":"Testar", # < Huvudsakliga texten
 
 		"keywords": ["gå", "test"]
 	},
 
 	1:{
-		"text":"Detta är en till testtext som NAMN ville ha, lmao",
+		"text":"Detta är en till testtext som NAMN ville ha. NAMN gillar",
 
-		"seen":0
+		"keywords": ["e", "f"]
 	
 	}
 
