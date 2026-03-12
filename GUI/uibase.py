@@ -70,7 +70,7 @@ class gameview(arcade.View):
     def on_key_press(self, key, modifiers):
         if key == arcade.key.ENTER:
             from flowlogic import req_uinput
-            self.add_side_text(self.text.text [2:])
+            # self.add_side_text(self.text.text [2:]) # Känns för närvarande onödigt
             
             req_uinput(self.text.text[2:])
             

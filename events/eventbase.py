@@ -15,18 +15,15 @@
 #		"keywords": ["gå", "norr"] < Varje event kommer inkludera val, därför ska eventet ge en lista på nyckelord som finns i "keywordbase.py"
 #		OM DETTA ELEMENT INTE INKLUDERAS KOMMER PROGRAMMET KRASHA UTAN NÅGRA ÖVERLEVARE
 #
+#		"give_point": x < Om eventet ska ge poäng, och då hur många. Kan uteslutas helt om eventet inte ger poäng
+#
 #		"forw_time": x < Likt "give_point" kan detta element uteslutas om eventet inte tar => 2 timmar
 #
 # 	},
 # }
 
 # VIKTIG INFORMATION!
-# Istället för att valen som spelaren kan göra är begravet i texten, använd tre citat-tecken efter varandra. Exempelvis:
-# """Detta är en
-# liten
-# 
-# testtext"""
-# Detta gör så att strängen använder indentionerna och visar upp texten som det står i koden. På så sätt kan vi skilja texten och valen i samma event
+# Istället för att valen som spelaren kan göra är begravet i texten, använd tre citat-tecken efter varandra, eller \n för hur många nya rader du vill ha.
 
 events = {
 
@@ -38,7 +35,7 @@ events = {
 	},
 
 	1:{
-		"text":"Detta är en till testtext som NAMN ville ha. NAMN gillar",
+		"text":"Detta är en till testtext som NAMN ville ha. \nNAMN gillar",
 
 		"keywords": ["e", "f"]
 	

@@ -41,8 +41,8 @@ class Player():
 
 	# Setters
 
-	def add_points(self): # Värdet kan bara öka med 1 för varje event som ger poäng (kan ändras)
-		self.__points__ += 1
+	def add_points(self, point): # Värdet ändras med en funktion som styrs av eventets "give_points" (inte gjort ännu)
+		self.__points__ += point
 	def set_uname(self, uinput):
 		self.__uname__ = uinput
 
@@ -50,42 +50,54 @@ class Player():
 
 player = Player() # < Skapar spelarklassen
 
-def event_picker(eid):
+def event_picker(eid, update, err_text):
 	import uibase
 	global cur_ev
 
 	event = eventbase.events[eid] # Enklare åtkomst
 	
+	if update: # < Styr om eventet syns på grund av ett fel (False) eller om det syns på grund av spelarens val (True)
+		
+		if "seen" in event.items(): event["seen"] += 1			# < Ökar variabeln "seen" 
+		
+		if "forw_time" in event.items() and isinstance(cur_ev, int):	# <| Ändrar så att tiden går 
+			uibase.game.update_clock(event["forw_time"])		#  |
+										#  |
+		elif isinstance(cur_ev, int):					#  |
+			uibase.game.update_clock(1)				#  |
+
+	# ==| Hantering av texten som ska visas
 	if ("seen" and "alt_text") in event.items():
 		if (event["seen"] >= 1): use_text = event["alt_text"]
-
-	else: use_text = event["text"]
 	
-	if "forw_time" in event.items() and isinstance(cur_ev, int): uibase.game.update_clock(event["forw_time"])
+	elif isinstance(err_text, str):
+		use_text = (event["text"] + err_text)
 	
-	elif isinstance(cur_ev, int): uibase.game.update_clock(1)
-		
+	else: 
+		use_text = event["text"]
+	
+	# ==| Uppdatering av current_ev (cur_ev) och texten	
 	if "NAMN" in use_text: 
 		use_text = use_text.replace("NAMN", player.get_uname()) # Ersätter alla instanser av "NAME" med spelarens namn
 	cur_ev = eid
 	uibase.game.update_main_text(use_text)
 
-def uinput_handler(uinput, k_dict, dict_level, keys, sent): # SKA SKRIVAS OM
-
+def uinput_handler(uinput, k_dict, dict_level, keys, sent, vkw): # Denna funktion använder sig av en rekursiv loop för att gräva sig ner i dictionariet
+	
 	if dict_level < 2:
 		
 		for first, second in k_dict.items():
 			
 			if first in (keys and uinput):
-				uinput_handler(uinput, second, dict_level+1, keys, sent) # Kallar eventet igen
+				uinput_handler(uinput, second, dict_level+1, keys, sent, first) # Kallar funktionen igen
 
 			elif first == list(k_dict)[-1]:
-				print("Du kan inte göra detta") # Primitivt felmeddelande, ska nog ändras framöver
+				error_handler(dict_level, vkw) # vkw = valid keyword | En variabel som finns specifikt för att hantera errors
 	
 	else:
 
 		for se, ne in k_dict["events"].items(): # se = Seen event, ne = Next event
-			if se == sent: event_picker(ne)
+			if se == sent: event_picker(ne, True, None)
 
 def req_uinput(text):
 
@@ -93,9 +105,22 @@ def req_uinput(text):
 
 	elif cur_ev == "start": # Namn > Början
 		player.set_uname(text)
-		event_picker(0)
+		event_picker(0, False, None)
 	
 	else:
 		uinput = text.split()
 		keywords = eventbase.events[cur_ev]["keywords"]
-		uinput_handler(uinput, keywordbase.keywords, 0, keywords, cur_ev)
+		uinput_handler(uinput, keywordbase.keywords, 0, keywords, cur_ev, None)
+
+def error_handler(stage, vkw):
+	import uibase
+
+	std_struct = "\n\n\n\n\nFel: "
+
+	match stage:
+
+		case 0:
+			event_picker(cur_ev, False, (std_struct + "Spelaren angav inte ett korrekt val i dess input. Vänligen försök igen."))
+
+		case 1: 
+			event_picker(cur_ev, False, (std_struct + f"Ett valitt andra nyckelord för '{vkw}' hittades inte i spelarens input."))
