@@ -17,7 +17,7 @@
 #               }
 #
 #       }
-
+"""
 keywords = {
 
 	"gå":{
@@ -29,4 +29,22 @@ keywords = {
 		}
 	
 	}
+}
+"""
+keywords = {
+    "gå": {
+        "description": "Används för att förflytta sig mellan rum"
+    },
+    "ta": {
+        "description": "Används för att plocka upp föremål"
+    },
+    "titta": {
+        "description": "Används för att undersöka saker"
+    },
+    "använd": {
+        "description": "Används för interaktioner"
+    },
+    "öppna": {
+        "description": "Används för att öppna något"
+    }
 }
