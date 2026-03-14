@@ -20,12 +20,21 @@
 # 	},
 # }
 
+# Schemaöversikt för events/interactables:
+# - Event (obligatoriskt): name, text, keywords, exits, items, interactables
+# - Event (valfritt): alt_text, seen, forw_time
+# - Interactable (obligatoriskt): text
+# - Interactable (valfritt): choices, reveal_items, give_points, forw_time, end_game,
+#   requires_item, consume_item
+# - Choice (obligatoriskt): text
+# - Choice (valfritt): give_points, forw_time, requires_item, consume_item, one_time, end_game
+
 events = {
 
     0: {
         "name": "Sovrummet",
-        "text": "Ditt lilla sovrum är stökigt men hemtrevligt. En obäddad säng står i mitten och bredvid den ligger kurslitteratur i kognitionsvetenskap staplad i ett hotfullt torn. På skrivbordet står en dator omgiven av kaffekoppar från tidigare panikpluggsessioner.\n\nUtgångar: norr",
-        "alt_text": "Du är i ditt sovrum. Sängen lockar, men datorn påminner om tentan. Utgångar: norr",
+        "text": "Du vaknar tvärt i din säng, svettig efter en mardröm. I drömmen satt du i en enorm tentasal medan examinatorn långsamt skrev \"UNDERKÄND\" på ditt prov i röd krita. När du sätter dig upp i sängen inser du något mycket värre. Tentamen är imorgon... Och du har inte pluggat...\n\nDitt lilla sovrum är stökigt men hemtrevligt. En obäddad säng står i mitten och bredvid den ligger kurslitteratur i kognitionsvetenskap staplad i ett hotfullt torn. På skrivbordet står en dator omgiven av kaffekoppar från tidigare panikpluggsessioner.\n\nUtgångar: norr",
+        "alt_text": "Du är i ditt sovrum. Sängen lockar, men datorn påminner om tentan.",
         "seen": 0,
         "keywords": ["gå", "använd", "titta"],
         "exits": {
@@ -47,7 +56,7 @@ events = {
     1: {
         "name": "Hallen",
         "text": "Hallen är smal och fylld av skor, jackor och en ryggsäck som du antagligen borde ha packat inför tentan. På en liten hylla vid dörren ligger din plånbok, som om den tålmodigt väntar på att få följa med ut i staden. Ytterdörren leder ut till trapphuset och stadens ständiga ljud av spårvagnar och måsar.\n\nUtgångar: norr (ut), syd (sovrum), väst (kök), öst (badrum)",
-        "alt_text": "Du står i hallen. Utgångar: norr, syd, väst, öst",
+        "alt_text": "Du står i hallen.",
         "seen": 0,
         "keywords": ["gå", "ta", "titta"],
         "exits": {
@@ -65,15 +74,15 @@ events = {
     2: {
         "name": "Köket",
         "text": "Köket är litet men funktionellt. I diskhon ligger några tallrikar som du lovade dig själv att diska 'senare'. Kylskåpet brummar trött och innehållet består mest av energidryck, ketchup och något oidentifierbart i en matlåda.\n\nUtgångar: öst",
-        "alt_text": "Du är i köket. Disken väntar fortfarande. Utgångar: öst",
+        "alt_text": "Du är i köket. Disken väntar fortfarande.",
         "seen": 0,
         "keywords": ["gå", "öppna", "ta", "titta"],
         "exits": {
             "öst": 1
         },
-        "items": ["energidryck"],
+        "items": [],
         "interactables": {
-            "kylskåp": {"text": "Kylskåpet brummar. Inuti hittar du en energidryck bland några vissna grönsaker."},
+            "kylskåp": {"text": "Kylskåpet brummar. Inuti hittar du en energidryck bland några vissna grönsaker.", "reveal_items": ["energidryck"]},
             "diskho": {"text": "Här finns inget annat än dåligt samvete."}
         }
     },
@@ -81,7 +90,7 @@ events = {
     3: {
         "name": "Badrummet",
         "text": "Badrummet är litet men rent nog. En spegel hänger över handfatet och reflekterar en student som ser ut att behöva mer sömn och mindre existentiell stress. Duschen droppar långsamt i bakgrunden.\n\nUtgångar: väst",
-        "alt_text": "Du är i badrummet. Duschen droppar fortfarande. Utgångar: väst",
+        "alt_text": "Du är i badrummet. Duschen droppar fortfarande.",
         "seen": 0,
         "keywords": ["gå", "titta", "använd"],
         "exits": {
@@ -98,7 +107,7 @@ events = {
     4: {
         "name": "Spårvagnshållplatsen",
         "text": "Den lilla spårvagnshållplatsen ligger bara ett stenkast från din studentlägenhet. En sliten bänk står under ett genomskinligt tak som skyddar mot Guteburgs eviga småregn. En elektronisk skylt blinkar halvt pålitligt och visar avgångar som ibland känns mer som förslag än löften.\n\nUtgångar: syd (hem), öst (torget), väst (campus)",
-        "alt_text": "Du står vid hållplatsen och väntar på vagnen. Utgångar: syd, öst, väst",
+        "alt_text": "Du står vid hållplatsen och väntar på vagnen.",
         "seen": 0,
         "keywords": ["gå", "titta"],
         "exits": {
@@ -115,7 +124,7 @@ events = {
     5: {
         "name": "Koppartorget",
         "text": "Koppartorget är ett livligt torg omgivet av caféer, små butiker och människor som verkar ha mer kontroll över sina liv än du. I mitten står en grönskimrande staty vars syfte ingen riktigt minns.\n\nUtgångar: syd, väst",
-        "alt_text": "Du är på Koppartorget. Statyn stirrar tomt på dig. Utgångar: syd, väst",
+        "alt_text": "Du är på Koppartorget. Statyn stirrar tomt på dig.",
         "seen": 0,
         "keywords": ["gå", "titta"],
         "exits": {
@@ -131,7 +140,7 @@ events = {
     6: {
         "name": "Campus Ekholmen",
         "text": "Du är på Campus Ekholmen. Ett modernt universitetsområde fyllt av glasbyggnader, stressade studenter och kaffemaskiner som aldrig får vila.\n\nUtgångar: öst",
-        "alt_text": "Du är på Campus. Kunskapens högborg (och dyrt kaffe). Utgångar: öst",
+        "alt_text": "Du är på Campus. Kunskapens högborg (och dyrt kaffe).",
         "seen": 0,
         "keywords": ["gå"],
         "exits": {
@@ -159,7 +168,7 @@ events = {
 	8: {
         "name": "Up Over",
         "text": "Du kliver in på puben Up Over, som ligger en trappa upp från gatan. Lokalen är mysig med dunkla ljus och lågmäld jazzmusik. En bardisk löper längs ena väggen, och i ett hörn sitter en ensam främling som ser ut som en äldre akademiker. Bartendern nickar åt dig.\n\nUtgångar: ned (ut)",
-        "alt_text": "Du är tillbaka på Up Over. Musiken spelare fortfarande. Utgångar: ned",
+        "alt_text": "Du är tillbaka på Up Over. Musiken spelare fortfarande.",
         "seen": 0,
         "keywords": ["gå", "använd", "titta"],
         "exits": {
@@ -170,8 +179,8 @@ events = {
             "bar": {
                 "text": "Vad vill du göra vid baren?",
                 "choices": {
-                    "köp": {"text": "Du köper en öl åt dig själv och njuter av den i lugn och ro. Det känns skönt att koppla av.", "forw_time": 2},
-                    "bjuda": {"text": "Du bjuder främlingen i hörnet på en öl. Det visar sig vara en professor i kognitionsvetenskap! Ni har ett djupt, lärorikt samtal om ämnet.", "give_points": 2, "forw_time": 2}
+                    "köp": {"text": "Du köper en öl åt dig själv och njuter av den i lugn och ro. Det känns skönt att koppla av.", "forw_time": 2, "requires_item": "plånbok"},
+                    "bjuda": {"text": "Du bjuder främlingen i hörnet på en öl. Det visar sig vara en professor i kognitionsvetenskap! Ni har ett djupt, lärorikt samtal om ämnet.", "give_points": 2, "forw_time": 2, "requires_item": "plånbok", "one_time": True}
                 }
             }
         }
@@ -188,7 +197,8 @@ events = {
 		},
 		"items": [],
 		"interactables": {
-			"energidryck": {"text": "Du dricker energidrycken och känner dig genast mycket piggare!", "give_points": 1}
+            "prov": {"text": "Du lämnar in tentan och väntar på resultatet...", "end_game": True},
+            "energidryck": {"text": "Du dricker energidrycken och känner dig genast mycket piggare!", "give_points": 1, "requires_item": "energidryck", "consume_item": True}
 		}
 	},
 }

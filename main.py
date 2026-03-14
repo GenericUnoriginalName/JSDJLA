@@ -1,19 +1,11 @@
 # Importera system och OS
 import os
-from sys import platform
 from sys import path
 
 # Skriptet lägger till hela foldern som ett sökobjekt när den försöker hitta moduler
 local_dir = os.path.dirname(__file__) # Ger filvägen till mappen som main.py befinner sig i...
-
-match platform: # ...och använder denna sökväg till att skapa en absolut sökväg för att hitta foldern logic beroende på OS
-	
-	case "win32": 
-		path.append(local_dir + "\logic") # < Specifikt för windows-datorer
-		path.append(local_dir + "\GUI")
-	case _: 
-		path.append(local_dir + "/logic")
-		path.append(local_dir + "/GUI")
+path.append(os.path.join(local_dir, "logic"))
+path.append(os.path.join(local_dir, "GUI"))
 
 # Importera egna moduler
 import flowlogic

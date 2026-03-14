@@ -1,14 +1,10 @@
 import os
 from pathlib import Path
-from sys import platform
 from sys import path
 import arcade
 
 base_dir = str(Path(os.path.dirname(__file__)).parent)
-
-match platform:
-	case "win32": path.append(base_dir + "\logic")
-	case _: path.append(base_dir + "/logic")
+path.append(os.path.join(base_dir, "logic"))
 
 GameWindow = arcade.Window(title="buuullshiii")
 GameWindow.center_window()
@@ -62,6 +58,8 @@ class gameview(arcade.View):
         self.clock.draw()
     
     def on_text(self, text):
+        # on_text hanterar teckeninput (bokstäver/siffror) och bygger kommandoraden.
+        # Själva körningen av kommandot sker först i on_key_press när Enter trycks.
         if self.text.text == flair:
             self.text.text = "> " + text
         else:
@@ -71,9 +69,10 @@ class gameview(arcade.View):
         if key == arcade.key.ENTER:
             from flowlogic import req_uinput
             # self.add_side_text(self.text.text [2:]) # Känns för närvarande onödigt
-            
+            # Skicka vidare input utan prompt-prefixet "> ".
             req_uinput(self.text.text[2:])
             
+            # Återställ alltid kommandoraden efter skickat kommando.
             self.text.text = flair
 
         if key == arcade.key.BACKSPACE:
@@ -90,10 +89,17 @@ class gameview(arcade.View):
     def add_side_text(self, new_text):
         self.side_text.text += "\n" + new_text
 
+    def update_inventory(self, items):
+        if items:
+            self.side_text.text = "Inventory:\n" + "\n".join(items)
+        else:
+            self.side_text.text = "Inventory:"
+
 
     def update_clock(self, hours):
         global clock_time
         clock_time += hours
+        # Klockan hålls inom 0-23 för att alltid visa giltig tid.
         if clock_time >= 24:
             clock_time -= 24
         if clock_time <= 9:
