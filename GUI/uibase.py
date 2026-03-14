@@ -70,9 +70,16 @@ class gameview(arcade.View):
             from flowlogic import req_uinput
             # self.add_side_text(self.text.text [2:]) # Känns för närvarande onödigt
             # Skicka vidare input utan prompt-prefixet "> ".
-            req_uinput(self.text.text[2:])
+            submitted_text = self.text.text[2:]
+            req_uinput(submitted_text)
             
-            # Återställ alltid kommandoraden efter skickat kommando.
+            # Om kommandot stängde fönstret finns ingen giltig render-context kvar.
+            # Då får vi inte uppdatera textobjekt, annars kraschar pyglet i callbacken.
+            window_context = getattr(self.window, "context", None) if self.window else None
+            if window_context is None:
+                return
+
+            # Återställ kommandoraden när fönstret fortfarande är aktivt.
             self.text.text = flair
 
         if key == arcade.key.BACKSPACE:
