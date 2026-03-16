@@ -33,7 +33,7 @@ events = {
 
     0: {
         "name": "Sovrummet",
-        "text": "Du vaknar tvärt i din säng, svettig efter en mardröm. I drömmen satt du i en enorm tentasal medan examinatorn långsamt skrev \"UNDERKÄND\" på ditt prov i röd krita. När du sätter dig upp i sängen inser du något mycket värre. Tentamen är imorgon... Och du har inte pluggat...\n\nDitt lilla sovrum är stökigt men hemtrevligt. En obäddad säng står i mitten och bredvid den ligger kurslitteratur i kognitionsvetenskap staplad i ett hotfullt torn. På skrivbordet står en dator omgiven av kaffekoppar från tidigare panikpluggsessioner.\n\nUtgångar: norr",
+        "text": "Du vaknar tvärt i din säng, svettig efter en mardröm. I drömmen satt du i en enorm tentasal medan examinatorn långsamt skrev \n \"UNDERKÄND\" på ditt prov i röd krita. När du sätter dig upp i sängen inser du något mycket värre. Tentamen är imorgon... Och du har inte pluggat...\n\nDitt lilla sovrum är stökigt men hemtrevligt. En obäddad säng står i mitten och bredvid den ligger kurslitteratur i kognitionsvetenskap staplad i ett hotfullt torn. På skrivbordet står en dator omgiven av kaffekoppar från tidigare panikpluggsessioner.\n\nUtgångar: norr",
         "alt_text": "Du är i ditt sovrum. Sängen lockar, men datorn påminner om tentan.",
         "seen": 0,
         "keywords": ["gå", "använd", "titta"],
