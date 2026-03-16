@@ -16,7 +16,7 @@ clock_time = 8
 class gameview(arcade.View):
     def __init__(self):
         super().__init__()
-        self.main_text = arcade.Text("namn pls", # < Vänligen ändra detta till en faktisk "start"-skärm 
+        self.main_text = arcade.Text("Hej käre spelare. Kul att du vill spela det här spelet. Får jag fråga om dit kära namn?", # < Vänligen ändra detta till en faktisk "start"-skärm 
                                         x=15, y=690, color=arcade.color.CARIBBEAN_GREEN, font_size=13,
                                         width=990, align="left", multiline=True)
         
