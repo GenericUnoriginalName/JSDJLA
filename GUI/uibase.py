@@ -6,7 +6,7 @@ import arcade
 base_dir = str(Path(os.path.dirname(__file__)).parent)
 path.append(os.path.join(base_dir, "logic"))
 
-GameWindow = arcade.Window(title="buuullshiii")
+GameWindow = arcade.Window(title="Textäventyr Tentadags")
 GameWindow.center_window()
 flair = "> "
 clock_flair = ":00"
