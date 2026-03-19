@@ -5,21 +5,23 @@
 #
 #		"text": "placeholder", < Text (str), NAMN används där spelarens namn ska användas
 #
-#		"alt_text": "placeholder" < Om eventet setts en gång redan, ska denna text visas istället.
+#		"alt_text": "placeholder", < Om eventet setts en gång redan, ska denna text visas istället.
 #		Ex. Spelaren går från rum1 till rum2, om spelaren sedan återvänder till rum1 behöver spelaren bara kortfattat veta dess val och var den är
 #		("Du återvänder till rum1. Du kan:..." istället för "rum1 är stort, halvätna chips finns utspridda på golvet och...")
 #
 #       "seen": 0, < Hur många gånger eventet har setts och kan uteslutas om eventet inte har "alt_text"
 #
-#		"keywords": ["gå", "använd"] < Varje event kommer inkludera val, därför ska eventet ge en lista på nyckelord som finns i "keywordbase.py"
+#		"keywords": ["gå", "använd"], < Varje event kommer inkludera val, därför ska eventet ge en lista på nyckelord som finns i "keywordbase.py"
 #		Om "keywords" inte är med kommer eventet hanteras som en återvändsgränd. Exempelvis:
 #       Sovrummet <-> Dator > Plugga (Plugga har inga keywords för att gå vidare, så spelaren återvänder till datorn när den pluggat klart)
 #
 #       "vägar": ["Gå norr (placeholder)"] < Kommer användas för att visa spelarens val under ett event
 #
-#		"forw_time": x < Likt "give_point" kan detta element uteslutas om eventet inte tar => 2 timmar
+#		"items": ["Sak"], < Finns det items här? Läg till de här
 #
-#       "give_point": x < Likt "forw_time" kan detta element uteslutas om eventet inte ska ge poäng
+#		"forw_time": x, < Likt "give_point" kan detta element uteslutas om eventet inte tar => 2 timmar
+#
+#       "give_point": x, < Likt "forw_time" kan detta element uteslutas om eventet inte ska ge poäng
 #
 # 	},
 # }
