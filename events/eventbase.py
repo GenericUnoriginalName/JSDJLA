@@ -1,47 +1,38 @@
-# Test för logik.
-# En tänkt struktur är likt detta: (Detta är bara exempel på nyckelord och så)
+# Struktur för denna fil (It just works)
 # events = { Dictionary
 #	
 # 	0:{ Första eventet (det första man ser efter "start"), leder in i dictionary 2
 #
-#		"text":"Test1", < Text (str), NAMN används där spelarens namn ska användas
-# 				
-#		"seen":0, < Hur många gånger eventet har setts () (int)
+#		"text": "placeholder", < Text (str), NAMN används där spelarens namn ska användas
 #
-#		"alt_text":"Test2" < Om eventet setts en gång redan, ska denna text visas istället.
+#		"alt_text": "placeholder" < Om eventet setts en gång redan, ska denna text visas istället.
 #		Ex. Spelaren går från rum1 till rum2, om spelaren sedan återvänder till rum1 behöver spelaren bara kortfattat veta dess val och var den är
 #		("Du återvänder till rum1. Du kan:..." istället för "rum1 är stort, halvätna chips finns utspridda på golvet och...")
 #
-#		"keywords": ["gå", "norr"] < Varje event kommer inkludera val, därför ska eventet ge en lista på nyckelord som finns i "keywordbase.py"
-#		OM DETTA ELEMENT INTE INKLUDERAS KOMMER PROGRAMMET KRASHA UTAN NÅGRA ÖVERLEVARE
+#       "seen": 0, < Hur många gånger eventet har setts och kan uteslutas om eventet inte har "alt_text"
+#
+#		"keywords": ["gå", "använd"] < Varje event kommer inkludera val, därför ska eventet ge en lista på nyckelord som finns i "keywordbase.py"
+#		Om "keywords" inte är med kommer eventet hanteras som en återvändsgränd. Exempelvis:
+#       Sovrummet <-> Dator > Plugga (Plugga har inga keywords för att gå vidare, så spelaren återvänder till datorn när den pluggat klart)
+#
+#       "vägar": ["Gå norr (placeholder)"] < Kommer användas för att visa spelarens val under ett event
 #
 #		"forw_time": x < Likt "give_point" kan detta element uteslutas om eventet inte tar => 2 timmar
 #
+#       "give_point": x < Likt "forw_time" kan detta element uteslutas om eventet inte ska ge poäng
+#
 # 	},
 # }
+# Väldigt viktigt att fortsätta på samma sätt, annars fungerar inte logiken
 
 events = {
 
-    0: {
-        "name": "Sovrummet",
-        "text": "Ditt lilla sovrum är stökigt men hemtrevligt. En obäddad säng står i mitten och bredvid den ligger kurslitteratur i kognitionsvetenskap staplad i ett hotfullt torn. På skrivbordet står en dator omgiven av kaffekoppar från tidigare panikpluggsessioner.\n\nUtgångar: norr",
-        "alt_text": "Du är i ditt sovrum. Sängen lockar, men datorn påminner om tentan. Utgångar: norr",
+    0: { # Sovrummet
+        "text": "Ditt lilla sovrum är stökigt men hemtrevligt. En obäddad säng står i mitten och bredvid den ligger kurslitteratur i kognitionsvetenskap staplad i ett hotfullt torn. På skrivbordet står en dator omgiven av kaffekoppar från tidigare panikpluggsessioner.",
+        "alt_text": "Du är i ditt sovrum. Sängen lockar, men datorn påminner om tentan.",
         "seen": 0,
-        "keywords": ["gå", "använd", "titta"],
-        "exits": {
-            "norr": 1
-        },
-        "items": [],
-        "interactables": {
-            "dator": {
-                "text": "Vad vill du göra med datorn?",
-                "choices": {
-                    "plugga": {"text": "Du pluggar lite kognitionsvetenskap.\n\nDu känner dig… smartare.", "give_points": 1, "forw_time": 1},
-                    "brainrot": {"text": "Du tänker bara kolla en video.\n\nSedan en till.\n\nSedan en till.\n\nPlötsligt har en timme gått och du har sett trettio videor om en dansande duva, ett skrikande kylskåp och något som kallas \"Sigma-Spårvagn\".\n\nDu känner hur dina kognitiva funktioner långsamt lämnar kroppen.", "forw_time": 1}
-                }
-            },
-            "säng": {"text": "Du lägger dig ned i sängen och känner hur dina ögonlock blir tyngre och tyngre...\n\nDu vaknar upp en stund senare och märker att två timmar har passerat", "forw_time": 2}
-        }
+        "keywords": ["gå", "använd"],
+        "vägar": ["Gå norr (Hallen)", "Använd datorn", "Gå och vila"], 
     },
 
     1: {
@@ -191,13 +182,27 @@ events = {
 			"energidryck": {"text": "Du dricker energidrycken och känner dig genast mycket piggare!", "give_points": 1}
 		}
 	},
+
+    10: {   # Dator
+        "text": "Vad vill du göra på datorn?",
+        "keywords": ["plugga", "titta", "tillbaka"],
+        "vägar": ["Plugga inför tenta", "Titta på brainrot", "Tillbaka till ditt sovrum"]
+    },
+
+    11: {   # Plugga
+        "text": "Du pluggar lite kognitionsvetenskap.\n\nDu känner dig… smartare.",
+        "give_point": 1,
+        "forw_time": 1
+    },
+
+    12: {   # Brainrot (av någon anledning)
+        "text": "Du tänker bara kolla en video.\n\nSedan en till.\n\nSedan en till.\n\nPlötsligt har en timme gått och du har sett trettio videor om en dansande duva, ett skrikande kylskåp och något som kallas \"Sigma-Spårvagn\".\n\nDu känner hur dina kognitiva funktioner långsamt lämnar kroppen.",
+        "give_point": -1,
+        "forw_time": 1
+    },
+
+    13: {   # Säng
+        "text": "Du lägger dig ned i sängen och känner hur dina ögonlock blir tyngre och tyngre...\n\nDu vaknar upp en stund senare och märker att två timmar har passerat.",
+        "forw_time": 2
+    }
 }
-#     10: {  						
-#        "name": "",  			# läsbart namn för eventet/rum
-#        "text": "",  			# huvudtext som visas vid första besök
-#        "alt_text": "",  		# alternativ text efter första visning
-#        "keywords": [],  		# tillåtna nyckelord (måste finnas i keywordbase)
-#        "exits": {},  			# riktningar → id:n för navigering
-#        "items": [],  			# föremål som spelaren kan plocka upp
-#        "interactables": {}  	# objekt i rummet som spelaren kan interagera med
-#    },

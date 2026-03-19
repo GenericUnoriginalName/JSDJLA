@@ -1,35 +1,106 @@
-# Test för logik.
-# En tänkt struktur är likt detta: (Detta är bara exempel på nyckelord och så)
+# Struktur för denna fil: (It just works)
 # keywords = { Dictionary 1
 #       
 #       "gå":{ Första nyckelord, leder in i dictionary 2
 #
 #               "kök": { Nästa nyckelord, leder in i dictionary 3
 #
-#			"events": { < Detta dictionary kontrollerar vilket event valet ska skicka, beroende på föregående event
+#			        "events": { < Detta dictionary kontrollerar vilket event valet ska skicka, beroende på föregående event
 #
-#				0:1 < Exempelvis innebär detta att: 
-#				Om spelaren, i event 0, valde "gå test", så ska valet efterföljas av event 1 				
+#				            0:1 < Exempelvis innebär detta att: 
+#				            Om spelaren, i event 0, valde "gå test", så ska valet efterföljas av event 1 				
 #
-#				}
+#				            }
 #
 #                       }
 #               }
-#
 #       }
-"""
+# Fortsätt på samma sätt, annars fungerar inte logiken
+
 keywords = {
 
 	"gå":{
 	
-		"test":{
+		"norr":{
 
-			"events": { 0:1 } # Forts med { x:y, z:å, ä:ö, ... }  osv.
+			"events": { 0:1 , 1:4, 7:5, } 
 
-		}
-	
-	}
+		},
+
+        "syd":{
+
+            "events": { 1:0, 4:1, 5:7}
+
+        },
+
+        "öst":{
+
+            "events": { 1:3, 2:1, 4:5, 6:4 } # 9:6 kanske bör tas bort
+
+        },
+
+        "väst":{
+
+            "events": { 1:2, 3:1, 4:6, 5:4 } # 6:9 kanske, likt ovan, inte ska användas
+
+        },
+
+        "in":{
+
+            "events": { 7:8 }
+
+        },
+
+        "ut":{
+
+            "events": { 8:7 }
+
+        },
+
+        "vila":{
+
+            "events": { 0:12 }
+
+        }
+	},
+
+    "använd": {
+
+        "dator": {
+
+            "events": { 0:10 }
+
+        }
+
+    },
+
+    "plugga": {
+
+        "tenta": {
+
+            "events": { 10:11 }
+
+        }
+    },
+
+    "titta": {
+        
+        "brainrot": {
+
+            "events": { 10:12}
+
+        }
+    },
+
+    "tillbaka": {
+
+        "sovrum": {
+
+            "events": { 10:0 }
+        }
+    }
 }
+
 """
 keywords = {
     "gå": {
@@ -48,3 +119,4 @@ keywords = {
         "description": "Används för att öppna något"
     }
 }
+"""
