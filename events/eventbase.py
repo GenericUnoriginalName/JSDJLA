@@ -34,7 +34,7 @@ events = {
         "alt_text": "Du är i ditt sovrum. Sängen lockar, men datorn påminner om tentan.",
         "seen": 0,
         "keywords": ["gå", "använd"],
-        "vägar": ["Gå norr (Hallen)", "Använd datorn", "Gå och vila"], 
+        "vägar": ["Gå norr (Hallen)", "Använd din dator", "Gå och vila"], 
     },
 
     1: {
