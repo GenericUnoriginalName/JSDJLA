@@ -23,6 +23,8 @@
 #
 #       "give_point": x, < Likt "forw_time" kan detta element uteslutas om eventet inte ska ge poäng
 #
+#       "krav": "" < Om eventet har ett krav (att spelaren ska ha plåånboken för att gå in på baren) ska "plånbok" skrivas här
+#
 # 	},
 # }
 # Väldigt viktigt att fortsätta på samma sätt, annars fungerar inte logiken
@@ -37,22 +39,13 @@ events = {
         "vägar": ["Gå norr (Hallen)", "Använd din dator", "Gå och vila"], 
     },
 
-    1: {
-        "name": "Hallen",
-        "text": "Hallen är smal och fylld av skor, jackor och en ryggsäck som du antagligen borde ha packat inför tentan. På en liten hylla vid dörren ligger din plånbok, som om den tålmodigt väntar på att få följa med ut i staden. Ytterdörren leder ut till trapphuset och stadens ständiga ljud av spårvagnar och måsar.\n\nUtgångar: norr (ut), syd (sovrum), väst (kök), öst (badrum)",
-        "alt_text": "Du står i hallen. Utgångar: norr, syd, väst, öst",
+    1: { # Hallen
+        "text": "Hallen är smal och fylld av skor, jackor och en ryggsäck som du antagligen borde ha packat inför tentan. På en liten hylla vid dörren ligger din plånbok, som om den tålmodigt väntar på att få följa med ut i staden. Ytterdörren leder ut till trapphuset och stadens ständiga ljud av spårvagnar och måsar.",
+        "alt_text": "Du står i hallen.",
         "seen": 0,
         "keywords": ["gå", "ta", "titta"],
-        "exits": {
-            "syd": 0,
-            "norr": 4,
-            "väst": 2,
-            "öst": 3
-        },
-        "items": ["plånbok"],
-        "interactables": {
-            "ryggsäck": {"text": "En sliten ryggsäck. Den ser tung ut även när den är tom."}
-        }
+        "vägar": ["Gå syd (Sovrum)", "Gå norr (Spårvagnshållplatsen)", "Gå väst (Köket)", "Gå öst (Badrummet)"],
+        "items": ["plånbok"]
     },
 
     2: {
