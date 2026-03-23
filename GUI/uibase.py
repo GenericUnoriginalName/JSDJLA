@@ -27,6 +27,9 @@ class gameview(arcade.View):
         self.side_text = arcade.Text("Inventory:",
                                         x=1025, y=550, color=arcade.color.CARIBBEAN_GREEN, font_size=13,
                                         width=250, align="left", multiline=True)
+        
+        self.choice_text = arcade.Text("", x=15, y=275, color=arcade.color.CARIBBEAN_GREEN, font_size=13,
+                                        width=975, align="left", multiline=True)
 
         self.clock = arcade.Text("08:00", x=1055, y=615, color=arcade.color.CARIBBEAN_GREEN,
                                  font_size=60, align="center")
@@ -57,6 +60,7 @@ class gameview(arcade.View):
         self.clear((6, 18, 6))
         self.main_text.draw()
         self.side_text.draw()
+        self.choice_text.draw()
         self.batch.draw()
         self.text.draw()
         self.clock.draw()
@@ -84,13 +88,20 @@ class gameview(arcade.View):
                 if self.text.text == ">":
                     self.text.text = flair
     
+#Ändrar huvudtexten i mitten av skärmen till det man skriver. Ser också till att texten byter rad korrekt.
     def update_main_text(self, new_text):
-        self.main_text.text = new_text
+        Updated_text = ""
+        for i in new_text:
+            Updated_text += i
+        self.main_text.text = Updated_text
     
     def add_side_text(self, new_text):
         self.side_text.text += "\n" + new_text
+    
+    def update_choice_text(self, new_text):
+        self.choice_text.text = new_text
 
-
+#Gör att klockan går framår lika många timmar som man skriver. Använd clock_time variabeln om du vill använda tiden som en int.
     def update_clock(self, hours):
         global clock_time
         clock_time += hours
