@@ -88,7 +88,7 @@ class gameview(arcade.View):
                 if self.text.text == ">":
                     self.text.text = flair
     
-#Ändrar huvudtexten i mitten av skärmen till det man skriver. Ser också till att texten byter rad korrekt.
+#Ändrar huvudtexten i mitten av skärmen till det man skriver. Ser också till att texten byter rad relativt korrekt.
     def update_main_text(self, new_text):
         Updated_text = ""
         for i in new_text:
