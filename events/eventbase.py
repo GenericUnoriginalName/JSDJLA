@@ -168,7 +168,7 @@ events = {
 	8: {
         "name": "Up Over",
         "text": "Du kliver in på puben Up Over, som ligger en trappa upp från gatan. Lokalen är mysig med dunkla ljus och lågmäld jazzmusik. En bardisk löper längs ena väggen, och i ett hörn sitter en ensam främling som ser ut som en äldre akademiker. Bartendern nickar åt dig.\n\nUtgångar: ned (ut)",
-        "alt_text": "Du är tillbaka på Up Over. Musiken spelare fortfarande.",
+        "alt_text": "Du är tillbaka på Up Over. Musiken spelar fortfarande.",
         "seen": 0,
         "keywords": ["gå", "använd", "titta"],
         "exits": {
