@@ -19,12 +19,17 @@ match platform:
 # Importerar egna moduler:
 import eventbase
 import keywordbase
-# import uibase är i de enskilda funktionerna, annars funkar det inte
+# import uibase är i de enskilda funktionerna, annars funkar det inte för att uibase behöver funktioner/värden från flowlogic och vice versa
 # Finns det bättre sätt och handera detta? Absolut
 # Vill jag fixa det när det bara är en dag till inlämning? Näpp
 
 cur_ev = "start" # cur_ev = current event. Det nuvarande eventet som visas
 tidskrav = 0 # Efter fyra event ska tiden gå fram en timma, annars kommer spelet dras ut något onödigt
+
+def shutdown(): # Enkel funktion för att avsluta programmet
+	import uibase
+
+	uibase.arcade.exit()
 
 # Spelarklass
 class Player():
@@ -170,7 +175,7 @@ def uinput_handler(uinput, k_dict, dict_level, keys, sent, vkw): # Steg 2/3 i lo
 
 def req_uinput(text): # Steg 1/3 i logiken. Tar in spelarens input från uibase för att sedan kolla över och eventuellt skicka vidare till uinput_handler
 
-	if "avsluta" in text: quit() # Om spelaren vill avsluta kommer detta tas före allt annat
+	if "avsluta" in text: shutdown() # Om spelaren vill avsluta kommer detta tas före allt annat
 
 	elif ((isinstance(cur_ev, str) and "end" in cur_ev) 
 	   	and "avsluta" not in text): # Om spelet är slut och spelaren inte skrivit "avsluta" blir hen påmind att spelet är slut
