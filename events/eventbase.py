@@ -49,7 +49,7 @@ events = {
                     "brainrot": {"text": "Du tänker bara kolla en video.\n\nSedan en till.\n\nSedan en till.\n\nPlötsligt har en timme gått och du har sett trettio videor om en dansande duva, ett skrikande kylskåp och något som kallas \"Sigma-Spårvagn\".\n\nDu känner hur dina kognitiva funktioner långsamt lämnar kroppen.", "forw_time": 1}
                 }
             },
-            "säng": {"text": "Du lägger dig ned i sängen och känner hur dina ögonlock blir tyngre och tyngre...\n\nDu vaknar upp en stund senare och märker att två timmar har passerat", "forw_time": 2}
+            "säng": {"text": "Du lägger dig ned i sängen och känner hur dina ögonlock blir tyngre och tyngre...\n\nDu vaknar upp en stund senare och märker att två timmar har passerat!", "forw_time": 2}
         }
     },
 

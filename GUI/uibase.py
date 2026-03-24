@@ -6,7 +6,39 @@ import arcade
 base_dir = str(Path(os.path.dirname(__file__)).parent)
 path.append(os.path.join(base_dir, "logic"))
 
-GameWindow = arcade.Window(title="Textäventyr Tentadags")
+def wrap_text_by_words(text, max_width, font_size=13, font_name="Arial"):
+    """Wrap text by words istället för att dela på orden, behåll line breaks."""
+    paragraphs = text.split('\n')
+    wrapped_paragraphs = []
+    
+    for paragraph in paragraphs:
+        words = paragraph.split()
+        if not words:  # Tom linje, bevara den
+            wrapped_paragraphs.append("")
+            continue
+            
+        lines = []
+        current_line = ""
+        
+        for word in words:
+            test_line = (current_line + " " + word).strip()
+            # Ungefärlig bredd
+            estimated_width = len(test_line) * (font_size * 0.55)
+            
+            if estimated_width > max_width and current_line:
+                lines.append(current_line)
+                current_line = word
+            else:
+                current_line = test_line
+        
+        if current_line:
+            lines.append(current_line)
+        
+        wrapped_paragraphs.append("\n".join(lines))
+    
+    return "\n".join(wrapped_paragraphs)
+
+GameWindow = arcade.Window(width=1400, height=720, title="Textäventyr Tentadags")
 GameWindow.center_window()
 flair = "> "
 clock_flair = ":00"
@@ -16,7 +48,9 @@ clock_time = 8
 class gameview(arcade.View):
     def __init__(self):
         super().__init__()
-        self.main_text = arcade.Text("Hej, käre spelare. Kul att du vill spela det här spelet. Får jag fråga om ditt kära namn?", # < Vänligen ändra detta till en faktisk "start"-skärm 
+        main_text_content = "Hej, käre spelare. Kul att du vill spela det här spelet. Får jag fråga om ditt kära namn?"
+        wrapped_main_text = wrap_text_by_words(main_text_content, 990, font_size=13)
+        self.main_text = arcade.Text(wrapped_main_text, # < Vänligen ändra detta till en faktisk "start"-skärm 
                                         x=15, y=690, color=arcade.color.CARIBBEAN_GREEN, font_size=13,
                                         width=990, align="left", multiline=True)
         
@@ -91,7 +125,8 @@ class gameview(arcade.View):
                     self.text.text = flair
     
     def update_main_text(self, new_text):
-        self.main_text.text = new_text
+        wrapped_text = wrap_text_by_words(new_text, 990, font_size=13)
+        self.main_text.text = wrapped_text
     
     def add_side_text(self, new_text):
         self.side_text.text += "\n" + new_text
