@@ -10,16 +10,21 @@ match platform:
 	case "win32": path.append(base_dir + "\logic")
 	case _: path.append(base_dir + "/logic")
 
-GameWindow = arcade.Window(title="buuullshiii")
+#Lite saker som arcade behöver
+GameWindow = arcade.Window(title="buuullshiii") #Kanske bättre titel?
 GameWindow.center_window()
+#För lite flair
 flair = "> "
 clock_flair = ":00"
 clock_flair2 = "0"
+#Håller koll på tiden i spelet, används i update_clock()
 clock_time = 8
 
+#En klass som hanterar det mesta av det grafiska i spelet
 class gameview(arcade.View):
     def __init__(self):
         super().__init__()
+        #Fyra text objekt som har text på rätt plats. Klockan längst ner är också bara en string som sitter på rätt plats.
         self.main_text = arcade.Text(
             "Du vaknar tvärt i din säng efter en mardröm. I drömmen satt du i en enorm tentasal medan examinatorn långsamt skrev \"UNDERKÄND\" på din inlämnade tenta med en röd markör. När du sätter dig i din nu svettiga säng inser du något mycket värre än mardrömmen du precis vaknade av:\n\nTentamen är imorgon, och du har inte pluggat!\n\n(Vänligen skriv ditt namn för att fortsätta)", 
             x=15, y=690, color=arcade.color.CARIBBEAN_GREEN, font_size=13,
@@ -92,13 +97,22 @@ class gameview(arcade.View):
     
 #Ändrar huvudtexten i mitten av skärmen till det man skriver. Ser också till att texten byter rad relativt korrekt.
     def update_main_text(self, new_text):
+        Final_text = ""
         Updated_text = ""
         for i in new_text:
-            Updated_text += i
-        self.main_text.text = Updated_text
+            if i == " ":
+                Final_text += Updated_text + " "
+                Updated_text = ""
+            else:
+                Updated_text += i
+        Final_text += Updated_text + " "
+        self.main_text.text = Final_text
     
     def add_side_text(self, new_text):
         self.side_text.text += "\n" + new_text
+    
+    def remove_side_text(self, text_to_remove):
+        self.side_text.text = self.side_text.text.replace("\n" + text_to_remove, "")
     
     def update_choice_text(self, new_text):
         self.choice_text.text = new_text
