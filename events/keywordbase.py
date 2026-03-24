@@ -59,8 +59,19 @@ keywords = {
 
         "vila":{
 
-            "events": { 0:13 }
+            "events": { 0:13, 997:998, 999:"end1" } # Bestämt slut
 
+        },
+
+        "festa":{
+
+            "events":{ 997:999 }
+
+        },
+
+        "tentasalen":{
+
+            "events":{ 998:9, 999:9 }
         }
 	},
 
@@ -69,6 +80,12 @@ keywords = {
         "dator": {
 
             "events": { 0:10 }
+
+        },
+
+        "energidryck":{
+
+            "events": { 9:1000 }
 
         }
 
@@ -102,9 +119,19 @@ keywords = {
 
     "ta": [
 
-        "plånbok",
+        "plånbok", "energidryck"
 
-    ]
+    ],
+
+    "gör": {
+
+        "tenta": {
+
+            "events": { 9:"end2" } # Sista valet som kan göras, slutet man får väljs i event_handler
+
+        }
+    }
+
 }
 
 """

@@ -20,19 +20,22 @@ clock_time = 8
 class gameview(arcade.View):
     def __init__(self):
         super().__init__()
-        self.main_text = arcade.Text("namn pls", # < Vänligen ändra detta till en faktisk "start"-skärm 
-                                        x=15, y=690, color=arcade.color.CARIBBEAN_GREEN, font_size=13,
-                                        width=990, align="left", multiline=True)
+        self.main_text = arcade.Text(
+            "Du vaknar tvärt i din säng efter en mardröm. I drömmen satt du i en enorm tentasal medan examinatorn långsamt skrev \"UNDERKÄND\" på din inlämnade tenta med en röd markör. När du sätter dig i din nu svettiga säng inser du något mycket värre än mardrömmen du precis vaknade av:\n\nTentamen är imorgon, och du har inte pluggat!\n\n(Vänligen skriv ditt namn för att fortsätta)", 
+            x=15, y=690, color=arcade.color.CARIBBEAN_GREEN, font_size=13,
+            width=990, align="left", multiline=True)
         
         self.side_text = arcade.Text("Inventory:",
-                                        x=1025, y=550, color=arcade.color.CARIBBEAN_GREEN, font_size=13,
-                                        width=250, align="left", multiline=True)
+            x=1025, y=550, color=arcade.color.CARIBBEAN_GREEN, font_size=13,
+            width=250, align="left", multiline=True)
         
-        self.choice_text = arcade.Text("", x=15, y=275, color=arcade.color.CARIBBEAN_GREEN, font_size=13,
-                                        width=975, align="left", multiline=True)
+        self.choice_text = arcade.Text("", 
+            x=15, y=275, color=arcade.color.CARIBBEAN_GREEN, font_size=13,
+            width=975, align="left", multiline=True)
 
-        self.clock = arcade.Text("08:00", x=1055, y=615, color=arcade.color.CARIBBEAN_GREEN,
-                                 font_size=60, align="center")
+        self.clock = arcade.Text("08:00", 
+            x=1055, y=615, color=arcade.color.CARIBBEAN_GREEN,
+            font_size=60, align="center")
 
         self.batch = arcade.shape_list.ShapeElementList()
         
@@ -74,7 +77,6 @@ class gameview(arcade.View):
     def on_key_press(self, key, modifiers):
         if key == arcade.key.ENTER:
             from flowlogic import req_uinput
-            # self.add_side_text(self.text.text [2:]) # Känns för närvarande onödigt
             
             req_uinput(self.text.text[2:])
             

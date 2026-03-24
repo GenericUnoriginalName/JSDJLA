@@ -23,7 +23,9 @@
 #
 #       "give_point": x, < Likt "forw_time" kan detta element uteslutas om eventet inte ska ge poäng
 #
-#       "krav": "" < Om eventet har ett krav (att spelaren ska ha plåånboken för att gå in på baren) ska "plånbok" skrivas här
+#       "krav": "", < Om eventet har ett krav (att spelaren ska ha plåånboken för att gå in på baren) ska "plånbok" skrivas här
+#
+#		"remove_item": "" < om eventet ska ta bort någonting från spelaren
 #
 # 	},
 # }
@@ -43,7 +45,7 @@ events = {
         "text": "Hallen är smal och fylld av skor, jackor och en ryggsäck som du antagligen borde ha packat inför tentan. På en liten hylla vid dörren ligger din plånbok, som om den tålmodigt väntar på att få följa med ut i staden. Ytterdörren leder ut till trapphuset och stadens ständiga ljud av spårvagnar och måsar.",
         "alt_text": "Du står i hallen.",
         "seen": 0,
-        "keywords": ["gå", "ta", "titta"],
+        "keywords": ["gå", "ta"],
         "vägar": ["Gå syd (Sovrum)", "Gå norr (Spårvagnshållplatsen)", "Gå väst (Köket)", "Gå öst (Badrummet)"],
         "items": ["plånbok"]
     },
@@ -163,19 +165,12 @@ events = {
         }
     },
 
-	9: {
-		"name": "Tentasalen",
+	9: { # Tentasalen
 		"text": "Du sitter i tentasalen. Känslan av att glömma allt du pluggat in är påtaglig. Runt omkring dig sitter andra studenter som också ser ut att ha glömt allt. En tentavakt går långsamt fram och tillbaka, och varje gång han tittar på dig känns det som att han vet att du inte kan någonting.",
         "alt_text": "Du sitter i tentasalen. Känslan av att glömma allt du pluggat in är påtaglig.",
         "seen": 0,
-        "keywords": ["gå", "använd"],
-		"exits": {
-            "öst": 6
-		},
-		"items": [],
-		"interactables": {
-			"energidryck": {"text": "Du dricker energidrycken och känner dig genast mycket piggare!", "give_points": 1}
-		}
+        "keywords": ["gör", "använd"],
+        "vägar": ["Gör tenta", "Använd energidryck"]
 	},
 
     10: {   # Dator
@@ -199,5 +194,45 @@ events = {
     13: {   # Säng
         "text": "Du lägger dig ned i sängen och känner hur dina ögonlock blir tyngre och tyngre...\n\nDu vaknar upp en stund senare och märker att två timmar har passerat.",
         "forw_time": 2
-    }
+    },
+
+    # -----------
+    #	Gör om interactables till enskilda even här
+    # -----------
+
+    997: { # Sov eller festa lite
+        "text": "Det börjar bli sent, vad vill du göra nu?", # TEXTEN ÄR BARA EN PLACEHOLDER
+        "keywords": ["gå"],
+        "vägar": ["Gå och vila upp dig till morgondagen", "Gå och festa"]
+    },
+
+    998: { # Du sov natten innan
+		"text": "Din väckarklocka ljuder. Trots att det är tidigare än vad du vanligtvis går upp vaknar du utvilad och (hyfsat) redo för dagen framför dig.",
+		"keywords": ["gå"],
+		"vägar": ["Gå till tentasalen"],
+		"give_point": 1
+    },
+
+    999:{ # Du festade natten innan
+        "text": "Väckarklockan ljuder, men du har svårt att ta dig upp från sängens underbara värme. Du har svårt att minnas vad som hände igår kväll; iallafall tog du dig hem efter. Du vill gärna somna om lite, men känslan att du håller på att glömma någonting viktigt är en konstant, ganagande känsla.",
+        "keywords": ["gå"],
+        "vägar": ["Gå och vila igen", "Gå till tentasalen"],
+        "give_point": -1
+    }, 
+    
+	1000:{ # Energidryck
+        "text": "Du dricker energidrycken och känner dig genast mycket piggare!",
+        "krav": "energidryck",
+        "give_point": 1,
+        "remove_item": "energidryck"
+	},
+    
+	"end1":{ # Du försov dig
+        "text": "Du vaknar igen och kollar på din telefon. Plötsligt inser du att tentamen var idag, och du hade precis försovit dig! Sömnen var väl ändå värt det, tänker du för dig själv.\n\nOmtentan finns ju alltid.\n\nUNDERKÄND",
+        "keywords": ["avsluta"],
+        "vägar": ["Skriv \"avsluta\" för att avsluta spelet."],
+        "forw_time": 2
+	},
+    
+	# Fortsätt med end2 (Underkänt på tentan) och end3 (Godkänt på tentan)
 }
