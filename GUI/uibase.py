@@ -41,9 +41,8 @@ class gameview(arcade.View):
         self.clock = arcade.Text("08:00", 
             x=1055, y=615, color=arcade.color.CARIBBEAN_GREEN,
             font_size=60, align="center")
-
-        self.batch = arcade.shape_list.ShapeElementList()
         
+        #De olika rutorna som UI:n består ut av.
         big_square = arcade.shape_list.create_rectangle_outline(center_x=510, center_y=385, width=1000, height=650,
                                                                  color=arcade.color.CARIBBEAN_GREEN)
         side_square = arcade.shape_list.create_rectangle_outline(center_x=1145, center_y=290, width=250, height=560,
@@ -53,6 +52,9 @@ class gameview(arcade.View):
         bottom_square = arcade.shape_list.create_rectangle_outline(center_x=510, center_y=30, width=1000, height=40,
                                                                  color=arcade.color.CARIBBEAN_GREEN)
 
+        #Får alla rutorna att ritas samtidigt och gör att det är lättare för datorn att köra spelet.
+        self.batch = arcade.shape_list.ShapeElementList()
+
         self.batch.append(big_square)
         self.batch.append(side_square)
         self.batch.append(clock_square)
@@ -60,10 +62,8 @@ class gameview(arcade.View):
 
         self.text = arcade.Text(flair + "", x=15, y=25, width=975, height=100,
                                  color=arcade.color.CARIBBEAN_GREEN, font_size=13, multiline=True)
-        
-        #self.music = arcade.Sound(":resources:music/funkyrobot.mp3")
-        #self.music.play(loop=True, volume=0.1)
 
+        #Målar upp allt på skärmen
     def on_draw(self) -> None:
         self.clear((6, 18, 6))
         self.main_text.draw()
@@ -95,7 +95,7 @@ class gameview(arcade.View):
                 if self.text.text == ">":
                     self.text.text = flair
     
-#Ändrar huvudtexten i mitten av skärmen till det man skriver. Ser också till att texten byter rad relativt korrekt.
+        #Ändrar huvudtexten i mitten av skärmen till det man skriver. Ser också till att texten byter rad relativt korrekt.
     def update_main_text(self, new_text):
         Final_text = ""
         Updated_text = ""
@@ -117,7 +117,7 @@ class gameview(arcade.View):
     def update_choice_text(self, new_text):
         self.choice_text.text = new_text
 
-#Gör att klockan går framår lika många timmar som man skriver. Använd clock_time variabeln om du vill använda tiden som en int.
+    #Gör att klockan går framår lika många timmar som man skriver. Använd clock_time variabeln om du vill använda tiden som en int.
     def update_clock(self, hours):
         global clock_time
         clock_time += hours
