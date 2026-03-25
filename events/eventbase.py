@@ -31,6 +31,15 @@
 # }
 # Väldigt viktigt att fortsätta på samma sätt, annars fungerar inte logiken
 
+# Schemaöversikt för events/interactables:
+# - Event (obligatoriskt): name, text, keywords, exits, items, interactables
+# - Event (valfritt): alt_text, seen, forw_time
+# - Interactable (obligatoriskt): text
+# - Interactable (valfritt): choices, reveal_items, give_points, forw_time, end_game,
+#   requires_item, consume_item
+# - Choice (obligatoriskt): text
+# - Choice (valfritt): give_points, forw_time, requires_item, consume_item, one_time, end_game
+
 events = {
 
     0: {  # Sovrummet

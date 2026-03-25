@@ -1,17 +1,44 @@
 import os
 from pathlib import Path
-from sys import platform
 from sys import path
 import arcade
 
 base_dir = str(Path(os.path.dirname(__file__)).parent)
+path.append(os.path.join(base_dir, "logic"))
 
-match platform:
-	case "win32": path.append(base_dir + "\logic")
-	case _: path.append(base_dir + "/logic")
+def wrap_text_by_words(text, max_width, font_size=13, font_name="Arial"):
+    """Wrap text by words istället för att dela på orden, behåll line breaks."""
+    paragraphs = text.split('\n')
+    wrapped_paragraphs = []
+    
+    for paragraph in paragraphs:
+        words = paragraph.split()
+        if not words:  # Tom linje, bevara den
+            wrapped_paragraphs.append("")
+            continue
+            
+        lines = []
+        current_line = ""
+        
+        for word in words:
+            test_line = (current_line + " " + word).strip()
+            # Ungefärlig bredd
+            estimated_width = len(test_line) * (font_size * 0.55)
+            
+            if estimated_width > max_width and current_line:
+                lines.append(current_line)
+                current_line = word
+            else:
+                current_line = test_line
+        
+        if current_line:
+            lines.append(current_line)
+        
+        wrapped_paragraphs.append("\n".join(lines))
+    
+    return "\n".join(wrapped_paragraphs)
 
-#Skapar spelfönstret
-GameWindow = arcade.Window(title="Textäventyr Tentadags") 
+GameWindow = arcade.Window(width=1400, height=720, title="Textäventyr Tentadags")
 GameWindow.center_window()
 #För lite flair, standardsträngen som alltid syns i kommandorutan.
 flair = "> "
@@ -24,11 +51,11 @@ clock_time = 8
 class gameview(arcade.View):
     def __init__(self):
         super().__init__()
-        #Fyra text objekt som har text på rätt plats. Klockan längst ner är också bara en string som sitter på rätt plats.
-        self.main_text = arcade.Text(
-            "Du vaknar tvärt i din säng efter en mardröm. I drömmen satt du i en enorm tentasal medan examinatorn långsamt skrev \"UNDERKÄND\" på din inlämnade tenta med en röd markör. När du sätter dig i din nu svettiga säng inser du något mycket värre än mardrömmen du precis vaknade av:\n\nTentamen är imorgon, och du har inte pluggat!\n\n(Vänligen skriv ditt namn för att fortsätta)", 
-            x=15, y=690, color=arcade.color.CARIBBEAN_GREEN, font_size=13,
-            width=990, align="left", multiline=True)
+        main_text_content = "Du vaknar tvärt i din säng efter en mardröm. I drömmen satt du i en enorm tentasal medan examinatorn långsamt skrev \"UNDERKÄND\" på din inlämnade tenta med en röd markör. När du sätter dig i din nu svettiga säng inser du något mycket värre än mardrömmen du precis vaknade av:\n\nTentamen är imorgon, och du har inte pluggat!\n\n(Vänligen skriv ditt namn för att fortsätta)"
+        wrapped_main_text = wrap_text_by_words(main_text_content, 990, font_size=13)
+        self.main_text = arcade.Text(wrapped_main_text, # < Vänligen ändra detta till en faktisk "start"-skärm 
+                                        x=15, y=690, color=arcade.color.CARIBBEAN_GREEN, font_size=13,
+                                        width=990, align="left", multiline=True)
         
         self.side_text = arcade.Text("Inventory:",
             x=1025, y=550, color=arcade.color.CARIBBEAN_GREEN, font_size=13,
@@ -75,7 +102,7 @@ class gameview(arcade.View):
         self.clock.draw()
 		
     def on_text(self, text):
-		# on_text hanterar teckeninput (bokstäver/siffror) och bygger kommandoraden.
+        # on_text hanterar teckeninput (bokstäver/siffror) och bygger kommandoraden.
         # Själva körningen av kommandot sker först i on_key_press när Enter trycks.
         if self.text.text == flair:
             self.text.text = "> " + text
@@ -85,9 +112,18 @@ class gameview(arcade.View):
     def on_key_press(self, key, modifiers):
         if key == arcade.key.ENTER:
             from flowlogic import req_uinput
+            # self.add_side_text(self.text.text [2:]) # Känns för närvarande onödigt
             # Skicka vidare input utan prompt-prefixet "> ".
-            req_uinput(self.text.text[2:])
+            submitted_text = self.text.text[2:]
+            req_uinput(submitted_text)
             
+            # Om kommandot stängde fönstret finns ingen giltig render-context kvar.
+            # Då får vi inte uppdatera textobjekt, annars kraschar pyglet i callbacken.
+            window_context = getattr(self.window, "context", None) if self.window else None
+            if window_context is None:
+                return
+
+            # Återställ kommandoraden när fönstret fortfarande är aktivt.
             self.text.text = flair
 
         if key == arcade.key.BACKSPACE:
@@ -102,34 +138,25 @@ class gameview(arcade.View):
     
         #Ändrar huvudtexten i mitten av skärmen till det man skriver. Ser också till att texten byter rad relativt korrekt.
     def update_main_text(self, new_text):
-        Final_text = ""
-        Updated_text = ""
-        for i in new_text:
-            if i == " ":
-                Final_text += Updated_text + " "
-                Updated_text = ""
-            else:
-                Updated_text += i
-        Final_text += Updated_text + " "
-        self.main_text.text = Final_text
-
-	#Lägger till text i inventoryrutan.
+        wrapped_text = wrap_text_by_words(new_text, 990, font_size=13)
+        self.main_text.text = wrapped_text
+        
+    # Lägger till text i inventoryrutan
     def add_side_text(self, new_text):
         self.side_text.text += "\n" + new_text
 
-	#Tar bort text i inventoryrutan.
+  	#Tar bort text i inventoryrutan.
     def remove_side_text(self, text_to_remove):
         self.side_text.text = self.side_text.text.replace("\n" + text_to_remove, "")
+        
+       
 
-	#Uppdaterar choice_text.
-    def update_choice_text(self, new_text):
-        self.choice_text.text = new_text
 
     #Gör att klockan går framår lika många timmar som man skriver. Använd clock_time variabeln om du vill använda tiden som en int.
     def update_clock(self, hours):
         global clock_time
         clock_time += hours
-		# Klockan hålls inom 0-23 för att alltid visa giltig tid.
+        # Klockan hålls inom 0-23 för att alltid visa giltig tid.
         if clock_time >= 24:
             clock_time -= 24
         if clock_time <= 9:

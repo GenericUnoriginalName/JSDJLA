@@ -1,20 +1,11 @@
 import os
 from pathlib import Path
-from sys import platform
 from sys import path
 
 # Skriptet kollar var moduler kan finnas i projektfoldern oavsett OS
 base_dir = str(Path(os.path.dirname(__file__)).parent)
-
-match platform:
-
-	case "win32":
-		path.append(base_dir + "\events")
-		path.append(base_dir + "\GUI")
-	
-	case _:
-		path.append(base_dir + "/events")
-		path.append(base_dir + "/GUI")
+path.append(os.path.join(base_dir, "events"))
+path.append(os.path.join(base_dir, "GUI"))
 
 # Importerar egna moduler:
 import eventbase
@@ -33,6 +24,7 @@ def shutdown(): # Enkel funktion för att avsluta programmet
 
 # Spelarklass
 class Player():
+	# Player håller endast långlivad spelarstatus.
 	
 	def __init__(self):
 		self._uname = "" # Spelarens namn som denne får ange innan början
@@ -113,7 +105,7 @@ def event_handler(eid, update, return_text, error_text, pickup): # Steg 3/3 i lo
 
 					case 23: 
 						uibase.game.update_clock(8)
-				
+          
 		elif tidskrav == 3:	# Om eventet är efter tre event som inte ändrat tiden kommer den öka tiden med 1
 				uibase.game.update_clock(1)
 				tidskrav = 0
