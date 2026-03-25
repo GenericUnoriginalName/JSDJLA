@@ -41,7 +41,7 @@ keywords = {
 
         "väst":{
 
-            "events": { 1:2, 3:1, 4:6, 5:4 } # 6:9 kanske, likt ovan, inte ska användas
+            "events": { 1:2, 3:1, 4:6, 5:4, 6:9 }
 
         },
 
@@ -83,9 +83,49 @@ keywords = {
 
         },
 
+        "kylskåp": {
+
+            "events": { 2:14 }
+
+        },
+
+        "diskho": {
+
+            "events": { 2:15 }
+
+        },
+
+        "spegel": {
+
+            "events": { 3:16 }
+
+        },
+
+        "dusch": {
+
+            "events": { 3:17 }
+
+        },
+
+        "tandborste": {
+
+            "events": { 3:18 }
+
+        },
+
         "energidryck":{
 
             "events": { 9:1000 }
+
+        }
+
+    },
+
+    "öppna": {
+
+        "kylskåp": {
+
+            "events": { 2:14 }
 
         }
 
@@ -101,6 +141,18 @@ keywords = {
     },
 
     "titta": {
+
+        "skylt": {
+
+            "events": { 4:19 }
+
+        },
+
+        "staty": {
+
+            "events": { 5:20 }
+
+        },
         
         "brainrot": {
 
@@ -114,6 +166,43 @@ keywords = {
         "sovrum": {
 
             "events": { 10:0 }
+        },
+
+        "pub": {
+
+            "events": { 21:8 }
+        },
+
+        "köket": {
+
+            "events": { 14:2 }
+        }
+    },
+
+    "köp": {
+
+        "öl": {
+
+            "events": { 21:22 }
+
+        }
+    },
+
+    "bjuda": {
+
+        "främling": {
+
+            "events": { 21:23 }
+
+        }
+    },
+
+    "prata": {
+
+        "bartendern": {
+
+            "events": { 8:21 }
+
         }
     },
 
@@ -123,7 +212,7 @@ keywords = {
 
     ],
 
-    "gör": {
+    "skriv": {
 
         "tenta": {
 
