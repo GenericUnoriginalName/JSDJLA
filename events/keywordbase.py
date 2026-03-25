@@ -173,6 +173,11 @@ keywords = {
             "events": { 21:8 }
         },
 
+        "puben": {
+
+            "events": { 21:8 }
+        },
+
         "köket": {
 
             "events": { 14:2 }
@@ -188,7 +193,7 @@ keywords = {
         }
     },
 
-    "bjuda": {
+    "bjud": {
 
         "främling": {
 

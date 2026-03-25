@@ -200,7 +200,10 @@ def error_handler(stage, vkw): # Hanterar fel som uppstått och skickar dessa at
 			event_handler(cur_ev, False, None, (std_struct + "Det finns inga saker att ta upp i rummet."), None)
 
 		case "donthave":
-			event_handler(cur_ev, False, None, (std_struct + f"Spelaren har inte \"{vkw}\" som behövs för att gå vidare med sitt val."), None)
+			if vkw == "plånbok":
+				event_handler(cur_ev, False, None, (std_struct + "Du känner efter i fickan och inser att du glömt plånboken hemma. Bartendern blänger surt på dig."), None)
+			else:
+				event_handler(cur_ev, False, None, (std_struct + f"Spelaren har inte \"{vkw}\" som behövs för att gå vidare med sitt val."), None)
 
 		case "itemnoexist":
 			event_handler(cur_ev, False, None, (std_struct + "Spelaren försökte ta någonting som inte finns i rummet. Stavfel kanske?"), None)

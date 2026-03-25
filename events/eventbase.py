@@ -179,7 +179,7 @@ events = {
 
     21: {  # Barmeny
         "text": "Vad vill du göra vid baren?",
-        "keywords": ["köp", "bjuda", "tillbaka"],
+        "keywords": ["köp", "bjud", "tillbaka"],
         "vägar": ["Köp en öl", "Bjud en främling", "Tillbaka till puben"]
     },
 
