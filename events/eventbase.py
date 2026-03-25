@@ -87,7 +87,7 @@ events = {
         "alt_text": "Du är på Campus. Kunskapens högborg (och dyrt kaffe).",
         "seen": 0,
         "keywords": ["gå"],
-        "vägar": ["Gå öst (Spårvagnshållplatsen)", "Gå väst (Tentasalen)"]
+        "vägar": ["Gå öst (Spårvagnshållplatsen)"]
     },
 
     7: {  # Andra Kortgatan
