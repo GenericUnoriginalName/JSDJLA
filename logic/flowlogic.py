@@ -94,6 +94,9 @@ def event_handler(eid, update, return_text, error_text, pickup): # Steg 3/3 i lo
 	
 	if update: # Om eventet ska uppdatera olika värden gå görs det här
 		
+		if "give_point" in event: # Lägger till spelarens interna poäng
+			player.add_points(event["give_point"])
+
 		if "seen" in event: # Om spelaren sett eventet ska denna gå upp med en
 			event["seen"] += 1				
 
