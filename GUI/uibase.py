@@ -10,10 +10,10 @@ match platform:
 	case "win32": path.append(base_dir + "\logic")
 	case _: path.append(base_dir + "/logic")
 
-#Lite saker som arcade behöver
-GameWindow = arcade.Window(title="buuullshiii") #Kanske bättre titel?
+#Skapar spelfönstret
+GameWindow = arcade.Window(title="Textäventyr Tentadags") 
 GameWindow.center_window()
-#För lite flair
+#För lite flair, standardsträngen som alltid syns i kommandorutan.
 flair = "> "
 clock_flair = ":00"
 clock_flair2 = "0"
@@ -60,10 +60,11 @@ class gameview(arcade.View):
         self.batch.append(clock_square)
         self.batch.append(bottom_square)
 
+		#Texten som användaren skriven in i kommandorutan.
         self.text = arcade.Text(flair + "", x=15, y=25, width=975, height=100,
                                  color=arcade.color.CARIBBEAN_GREEN, font_size=13, multiline=True)
 
-        #Målar upp allt på skärmen
+    #Målar upp allt på skärmen
     def on_draw(self) -> None:
         self.clear((6, 18, 6))
         self.main_text.draw()
@@ -72,8 +73,10 @@ class gameview(arcade.View):
         self.batch.draw()
         self.text.draw()
         self.clock.draw()
-    
+		
     def on_text(self, text):
+		# on_text hanterar teckeninput (bokstäver/siffror) och bygger kommandoraden.
+        # Själva körningen av kommandot sker först i on_key_press när Enter trycks.
         if self.text.text == flair:
             self.text.text = "> " + text
         else:
@@ -82,12 +85,14 @@ class gameview(arcade.View):
     def on_key_press(self, key, modifiers):
         if key == arcade.key.ENTER:
             from flowlogic import req_uinput
-            
+            # Skicka vidare input utan prompt-prefixet "> ".
             req_uinput(self.text.text[2:])
             
             self.text.text = flair
 
         if key == arcade.key.BACKSPACE:
+			#Ifall backspace-tangenten trycks ska senaste tecknet tas bort.
+			#Om inget står skrivet, så ska inget tas bort.
             if self.text.text == flair:
                 pass
             else:
@@ -107,13 +112,16 @@ class gameview(arcade.View):
                 Updated_text += i
         Final_text += Updated_text + " "
         self.main_text.text = Final_text
-    
+
+	#Lägger till text i inventoryrutan.
     def add_side_text(self, new_text):
         self.side_text.text += "\n" + new_text
-    
+
+	#Tar bort text i inventoryrutan.
     def remove_side_text(self, text_to_remove):
         self.side_text.text = self.side_text.text.replace("\n" + text_to_remove, "")
-    
+
+	#Uppdaterar choice_text.
     def update_choice_text(self, new_text):
         self.choice_text.text = new_text
 
@@ -121,6 +129,7 @@ class gameview(arcade.View):
     def update_clock(self, hours):
         global clock_time
         clock_time += hours
+		# Klockan hålls inom 0-23 för att alltid visa giltig tid.
         if clock_time >= 24:
             clock_time -= 24
         if clock_time <= 9:
