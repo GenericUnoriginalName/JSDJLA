@@ -7,7 +7,7 @@ base_dir = str(Path(os.path.dirname(__file__)).parent)
 path.append(os.path.join(base_dir, "logic"))
 
 def wrap_text_by_words(text, max_width, font_size=13, font_name="Arial"):
-    """Wrap text by words istället för att dela på orden, behåll line breaks."""
+    #Wrap text by words istället för att dela på orden, behåll line breaks.
     paragraphs = text.split('\n')
     wrapped_paragraphs = []
     
@@ -51,20 +51,24 @@ clock_time = 8
 class gameview(arcade.View):
     def __init__(self):
         super().__init__()
+        #main_text som syns i den stora rutan i spelet.
         main_text_content = "Du vaknar tvärt i din säng efter en mardröm. I drömmen satt du i en enorm tentasal medan examinatorn långsamt skrev \"UNDERKÄND\" på din inlämnade tenta med en röd markör. När du sätter dig i din nu svettiga säng inser du något mycket värre än mardrömmen du precis vaknade av:\n\nTentamen är imorgon, och du har inte pluggat!\n\n(Vänligen skriv ditt namn för att fortsätta)"
         wrapped_main_text = wrap_text_by_words(main_text_content, 990, font_size=13)
-        self.main_text = arcade.Text(wrapped_main_text, # < Vänligen ändra detta till en faktisk "start"-skärm 
+        self.main_text = arcade.Text(wrapped_main_text,
                                         x=15, y=690, color=arcade.color.CARIBBEAN_GREEN, font_size=13,
                                         width=990, align="left", multiline=True)
         
+        #side_text som syns i inventoryrutan.
         self.side_text = arcade.Text("Inventory:",
             x=1025, y=550, color=arcade.color.CARIBBEAN_GREEN, font_size=13,
             width=250, align="left", multiline=True)
         
+        #choice_text beskriver valmöjligheter för användaren.
         self.choice_text = arcade.Text("", 
             x=15, y=275, color=arcade.color.CARIBBEAN_GREEN, font_size=13,
             width=975, align="left", multiline=True)
 
+        #Text som syns i klockrutan.
         self.clock = arcade.Text("08:00", 
             x=1055, y=615, color=arcade.color.CARIBBEAN_GREEN,
             font_size=60, align="center")
@@ -112,7 +116,6 @@ class gameview(arcade.View):
     def on_key_press(self, key, modifiers):
         if key == arcade.key.ENTER:
             from flowlogic import req_uinput
-            # self.add_side_text(self.text.text [2:]) # Känns för närvarande onödigt
             # Skicka vidare input utan prompt-prefixet "> ".
             submitted_text = self.text.text[2:]
             req_uinput(submitted_text)
@@ -149,10 +152,7 @@ class gameview(arcade.View):
     def remove_side_text(self, text_to_remove):
         self.side_text.text = self.side_text.text.replace("\n" + text_to_remove, "")
         
-       
-
-
-    #Gör att klockan går framår lika många timmar som man skriver. Använd clock_time variabeln om du vill använda tiden som en int.
+    #Gör att klockan går framåt lika många timmar som man skriver. Använd clock_time variabeln om du vill använda tiden som en int.
     def update_clock(self, hours):
         global clock_time
         clock_time += hours
