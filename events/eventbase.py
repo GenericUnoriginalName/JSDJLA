@@ -140,7 +140,7 @@ events = {
     14: {  # Kylskåp
         "text": "Kylskåpet brummar. Inuti hittar du en energidryck bland några vissna grönsaker.",
         "keywords": ["ta", "tillbaka"],
-        "vägar": ["Ta energidryck", "Tillbaka till köket"],
+        "vägar": ["Tillbaka till köket"],
         "items": ["energidryck"]
     },
 
